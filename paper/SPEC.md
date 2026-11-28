@@ -40,3 +40,10 @@ Rules:
 - Sizing: multiply base weights by clip(0.20 / trailing-30d annualized strategy vol, 0.2, 2.0), vol taken from the same-rule backtest up to signal time.
 - P&L counts 6 bps per unit turnover and Bitget funding paid/received while held.
 - Kill/validate: 60 days -> stop if cum net <= 0; 120 days -> "validated" only if Sharpe >= 0.5 (long-history expectation ~0.7).
+
+---
+# Spec v4 (frozen 2026-11-28) - second fake-money track, low-vol only
+Evidence (`reports/v4_grid.csv`, chosen on 2018-22 only): low-vol factor alone, dollar-neutral: Sharpe 1.09 (2018-22) / 0.56 holdout 2023-26 vs 5-factor 0.95 / 0.44; turnover 0.25 vs 0.59.
+Factor diagnostics (`research/factor_diag.py`): low-vol IC t=10.1, positive all 8 years; momentum/trend negative IC long-run but removing them hurt P&L (diversifiers).
+Rules: identical to v3 except score = low-vol factor only. Run: `python scripts/paper_trade_v3.py --factors lowvol --ledger v4_daily.csv`.
+After 60 settled days compare v3 vs v4 on net Sharpe; keep both running until then.

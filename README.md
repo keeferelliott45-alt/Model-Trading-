@@ -45,3 +45,11 @@ Conclusion: with free data, no tradable predictor found on the target universe. 
 E13 (`reports/e13_blend.csv`): LightGBM + Ridge + 5 fixed-sign literature factors (momentum, short-term reversal, trend, low-vol, illiquidity). Equal-weight blend has the highest IC (0.055, t=4.3) but top/bottom-5 daily turnover (~1.9) eats it.
 E14 (`reports/e14_portfolio.csv`, 108 configs): hysteresis (hold names until they leave top/bottom 9) is best for every signal. Most robust: factor-only blend + hysteresis + 25% partial rebalance -> Sharpe 1.58 (H1 1.82 / H2 1.30), +21 bps/day net of 6bps/turnover, turnover 0.39/day, maxDD -19%. No ML fitting in that signal.
 Paper trading: spec v2 (`paper/SPEC.md`, `scripts/paper_trade_v2.py`, ledger `paper/v2_daily.csv`) is primary; v1 LightGBM (`paper/daily.csv`) runs as shadow.
+
+## Validation of the factor strategy (v2 -> v3 -> v4)
+- Point-in-time top-30 universe, crypto only (Bitget isRwa filter): hourly 2025-26 Sharpe 1.93 (halves 1.89/1.97).
+- Funding: top-30 received ~1.5 bps/day over last 89 days.
+- Long history 2018-2026, CoinMetrics daily incl. dead coins, 10 bps costs: 5-factor Sharpe 0.73; low-vol only 0.85 (holdout 2023-26: 0.44 vs 0.56). Realistic expectation ~0.6-0.8.
+- Vol targeting: same Sharpe, max drawdown ~-58% -> ~-35%.
+- Beta-neutral sizing and dropping momentum/trend both made it worse.
+Fake-money paper tracks: v3 (5-factor, primary), v4 (low-vol only), v1 (LightGBM shadow). `paper/SPEC.md` has the frozen rules and kill criteria.

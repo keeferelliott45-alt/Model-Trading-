@@ -9,7 +9,8 @@ from collectors import bars
 from research.v2_backtest import load, factors, pit_universe, backtest
 from research.portfolio_core import hysteresis_target
 
-LEDGER = ROOT / "paper" / "v3_daily.csv"
+FACTORS = sys.argv[sys.argv.index("--factors") + 1].split(",") if "--factors" in sys.argv else None  # None = all 5 (spec v3)
+LEDGER = ROOT / "paper" / (sys.argv[sys.argv.index("--ledger") + 1] if "--ledger" in sys.argv else "v3_daily.csv")
 COST, LAM, DELAY, HZ, TOPN, VOL_TGT = 0.0006, 0.25, 1, 24, 30, 0.20
 
 
@@ -50,7 +51,7 @@ def main():
     else:
         fac = factors(C, V)
         u = pit_universe(C, V, TOPN).loc[t].fillna(False)
-        z = pd.DataFrame({n: f.loc[t][u] for n, f in fac.items()})
+        z = pd.DataFrame({n: f.loc[t][u] for n, f in fac.items() if FACTORS is None or n in FACTORS})
         z = (z.rank(pct=True) - 0.5); z = z / z.std()
         s = z.mean(axis=1).dropna()
         prev = pd.Series(json.loads(L.base_weights.iloc[-1])) if len(L) else pd.Series(dtype=float)
