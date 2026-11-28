@@ -21,10 +21,10 @@ def settle(pos: pd.DataFrame, C: pd.DataFrame) -> pd.DataFrame:
     last = C.index.max()
     for i, r in pos.iterrows():
         e, x = pd.Timestamp(r.entry_ts), pd.Timestamp(r.exit_ts)
-        if pd.isna(r.entry_px) and e <= last and e in C.index:
-            pos.at[i, "entry_px"] = C.at[e, r.coin]
-        if pd.isna(r.exit_px) and x <= last and x in C.index:
-            pos.at[i, "exit_px"] = C.at[x, r.coin]
+        if pd.isna(r.entry_px) and e <= last:
+            pos.at[i, "entry_px"] = C[r.coin].dropna().asof(e)  # last traded price (session-closed perps)
+        if pd.isna(r.exit_px) and x <= last:
+            pos.at[i, "exit_px"] = C[r.coin].dropna().asof(x)
             pos.at[i, "ret"] = np.log(pos.at[i, "exit_px"] / pos.at[i, "entry_px"])
     return pos
 

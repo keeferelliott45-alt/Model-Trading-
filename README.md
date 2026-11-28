@@ -40,3 +40,8 @@ Conclusion: with free data, no tradable predictor found on the target universe. 
 
 ## E11 review (execution delay + reversal baseline + Kaggle-style target)
 `reports/e11_review.csv`. Only the alt-pool 24h model survives a 1-bar delay: IC 0.035 (t=3.4), net +29-31bps per rebalance, Sharpe 1.5-1.8; plain reversal IC drops to 0.011 (insignificant). Every 6h config and every target-basket config is a same-bar/reversal artifact that vanishes with delay. Kaggle G-Research scored on weighted Pearson of 15-min residualized returns; our honest delay-adjusted Pearson is ~0.016-0.021 at 24h.
+
+## E13/E14: research-driven blend + turnover-aware portfolio
+E13 (`reports/e13_blend.csv`): LightGBM + Ridge + 5 fixed-sign literature factors (momentum, short-term reversal, trend, low-vol, illiquidity). Equal-weight blend has the highest IC (0.055, t=4.3) but top/bottom-5 daily turnover (~1.9) eats it.
+E14 (`reports/e14_portfolio.csv`, 108 configs): hysteresis (hold names until they leave top/bottom 9) is best for every signal. Most robust: factor-only blend + hysteresis + 25% partial rebalance -> Sharpe 1.58 (H1 1.82 / H2 1.30), +21 bps/day net of 6bps/turnover, turnover 0.39/day, maxDD -19%. No ML fitting in that signal.
+Paper trading: spec v2 (`paper/SPEC.md`, `scripts/paper_trade_v2.py`, ledger `paper/v2_daily.csv`) is primary; v1 LightGBM (`paper/daily.csv`) runs as shadow.
