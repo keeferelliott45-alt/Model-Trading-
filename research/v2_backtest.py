@@ -56,9 +56,9 @@ def pit_universe(C: pd.DataFrame, V: pd.DataFrame, top_n: int) -> pd.DataFrame:
     return rank <= top_n
 
 
-def funding_panel(index, cols) -> pd.DataFrame:
+def funding_panel(index, cols, src: str = "funding_bitget") -> pd.DataFrame:
     F = {}
-    for f in glob.glob(str(ROOT / "data" / "funding" / "*.parquet")):
+    for f in glob.glob(str(ROOT / "data" / src / "*.parquet")):
         c = Path(f).stem
         if c in cols:
             F[c] = pd.read_parquet(f).fundingRate
