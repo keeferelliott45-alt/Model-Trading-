@@ -47,3 +47,11 @@ Evidence (`reports/v4_grid.csv`, chosen on 2018-22 only): low-vol factor alone, 
 Factor diagnostics (`research/factor_diag.py`): low-vol IC t=10.1, positive all 8 years; momentum/trend negative IC long-run but removing them hurt P&L (diversifiers).
 Rules: identical to v3 except score = low-vol factor only. Run: `python scripts/paper_trade_v3.py --factors lowvol --ledger v4_daily.csv`.
 After 60 settled days compare v3 vs v4 on net Sharpe; keep both running until then.
+
+---
+# Spec v5 (frozen 2026-11-28) - traditional markets: cross-asset trend following (fake money)
+Rules unchanged from Moskowitz-Ooi-Pedersen (2012): 20 ETFs (US/intl/EM/China stocks, Treasuries, credit, gold, silver, oil, gas, ag, base metals, REITs, USD, EUR, JPY);
+long if 12-1 month return > 0 else short; each asset sized to 10% annual vol (60d EWMA); equal risk across assets; monthly rebalance; 5 bps per unit turnover.
+Evidence (`research/tsmom.py`): 2008-2026 Sharpe 0.41 (halves 0.39/0.44), 14/19 years positive, maxDD -8%, corr to SPY 0.18; 2008 +1.5% (SPY -36%), 2022 +4.1% (SPY -18%).
+Why: the crypto factor rules FAIL on stocks/ETFs (Sharpe -0.5, `reports/tradfi_summary.csv`). Crypto v3 and TSMOM are uncorrelated (-0.03); 50/50 equal-risk book Sharpe 0.86, maxDD -13% (2019-2026).
+Run: `python scripts/paper_tsmom.py`. Ledger `paper/v5_tsmom_daily.csv`.

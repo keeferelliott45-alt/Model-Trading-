@@ -1,0 +1,25 @@
+{
+ "as_of": "2026-11-27",
+ "weights": {
+  "FXE (euro)": -0.1,
+  "IEF (7-10y bonds)": -0.0839,
+  "LQD (IG credit)": -0.0802,
+  "FXY (yen)": -0.067,
+  "TLT (long bonds)": -0.0456,
+  "FXI (China)": -0.0291,
+  "UNG (nat gas)": -0.013,
+  "SLV (silver)": 0.0119,
+  "USO (oil)": 0.0126,
+  "GLD (gold)": 0.0214,
+  "EEM (emerging)": 0.0215,
+  "QQQ (Nasdaq)": 0.0232,
+  "DBB (base metals)": 0.0317,
+  "IWM (small caps)": 0.0335,
+  "VNQ (real estate)": 0.034,
+  "EFA (intl stocks)": 0.0417,
+  "SPY (US stocks)": 0.0432,
+  "DBA (agriculture)": 0.0434,
+  "HYG (high yield)": 0.1,
+  "UUP (US dollar)": 0.1
+ }
+}
