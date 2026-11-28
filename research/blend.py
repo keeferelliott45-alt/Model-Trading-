@@ -89,6 +89,7 @@ def main():
     xv = x * scale; half = xv.index[len(xv) // 2]; sh = lambda z: z.mean() / z.std() * np.sqrt(365)
     rows.append(dict(signal="blend_icir_volscaled", ic=np.nan, ic_t=np.nan, net_bps=xv.mean() * 1e4, turnover=np.nan, sharpe=sh(xv),
                      sharpe_h1=sh(xv[xv.index < half]), sharpe_h2=sh(xv[xv.index >= half]), maxdd=float((xv.cumsum() - xv.cumsum().cummax()).min())))
+    D.to_parquet("cache/e13_components.parquet")
     R = pd.DataFrame(rows)
     R.to_csv("reports/e13_blend.csv", index=False)
     ic.corr().round(2).to_csv("reports/e13_component_ic_corr.csv")
