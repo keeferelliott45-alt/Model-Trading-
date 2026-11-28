@@ -53,6 +53,8 @@ def fetch_symbol(sym: str, years: float = 2.5) -> pd.DataFrame:
     if old is not None:
         df = pd.concat([old, df])
     df = df[~df.index.duplicated(keep="last")].sort_index()
+    # candle timestamps are bar OPEN times: keep only bars that have fully closed
+    df = df[df.index + pd.Timedelta(hours=1) <= pd.Timestamp.now("UTC").tz_localize(None)]
     df.to_parquet(path)
     return df
 
