@@ -98,7 +98,7 @@ def backtest(top_n: int | None = 30, with_funding: bool = False, k: int = 5, ban
         # hourly funding paid by longs (positive rate => longs pay); sum over the holding window t+1..t+24
         fund_cum = Fh.rolling(HZ).sum().shift(-HZ - DELAY)
     prev = pd.Series(0.0, index=C.columns)
-    rows = []
+    rows, rec_w, rec_c = [], {}, {}
     for t in stamps:
         if t not in fwd.index or fwd.loc[t].isna().all():
             continue
@@ -118,8 +118,12 @@ def backtest(top_n: int | None = 30, with_funding: bool = False, k: int = 5, ban
         gross = float((w * f).sum())
         fc = float((w * fund_cum.loc[t].fillna(0.0)).sum()) if with_funding else 0.0
         rows.append((t, gross, COST * tv, fc, gross - COST * tv - fc, tv, int(u.sum())))
+        held = w.abs() > 1e-9
+        rec_w[t] = w[held]; rec_c[t] = (w * f)[held]
         prev = w
     x = pd.DataFrame(rows, columns=["t", "gross", "cost", "funding", "net", "turn", "n_uni"]).set_index("t")
+    x.attrs["weights"] = pd.DataFrame(rec_w).T.fillna(0.0)
+    x.attrs["contrib"] = pd.DataFrame(rec_c).T.fillna(0.0)
     return x
 
 
