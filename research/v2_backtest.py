@@ -83,7 +83,7 @@ def funding_panel(index, cols, src: str = "funding_bitget") -> pd.DataFrame:
     return F.reindex(columns=cols, fill_value=0.0)
 
 
-def backtest(top_n: int | None = 30, with_funding: bool = False, k: int = 5, band: int = 4, lam: float = LAM, start=None):
+def backtest(top_n: int | None = 30, with_funding: bool = False, k: int = 5, band: int = 4, lam: float = LAM, start=None, only=None):
     C, V = load()
     if start:
         C, V = C[C.index >= start], V[V.index >= start]
@@ -105,7 +105,7 @@ def backtest(top_n: int | None = 30, with_funding: bool = False, k: int = 5, ban
         u = uni.loc[t].fillna(False)
         if u.sum() < 2 * (k + band):
             continue
-        z = pd.DataFrame({n: f.loc[t][u] for n, f in fac.items()})
+        z = pd.DataFrame({n: f.loc[t][u] for n, f in fac.items() if only is None or n in only})
         z = (z.rank(pct=True) - 0.5)
         z = z / z.std()
         s = z.mean(axis=1).dropna()

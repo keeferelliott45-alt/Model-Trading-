@@ -61,7 +61,7 @@ def main():
         w = (1 - LAM) * prev + LAM * tgt
         w[~w.index.isin(s.index)] *= (1 - LAM)
         w = w[w.abs() > 1e-6]
-        bt = backtest(top_n=TOPN)
+        bt = backtest(top_n=TOPN, only=FACTORS)  # vol estimate from the same factor set
         vol = bt.net.iloc[-30:].std() * np.sqrt(365)
         lev = float(np.clip(VOL_TGT / vol, 0.2, 2.0)) if vol > 0 else 1.0
         prev_lev = float(L.lev.iloc[-1]) if len(L) else 0.0
