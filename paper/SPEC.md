@@ -26,3 +26,17 @@ Source: E13/E14 (`reports/e14_portfolio.csv`). Chosen on worse-half Sharpe acros
 Kill/promote: same thresholds as v1 (60 days: stop if cum net <= 0; 120 days: mark "validated" only if Sharpe >= 0.8).
 
 **Paper trading only. No real money, no exchange keys, no order placement - ever, unless the owner explicitly changes this.**
+
+---
+# Spec v3 (frozen 2026-11-28) - PRIMARY. Replaces v2 (clock reset); v1 stays as shadow.
+Validation that drove it (`reports/v2_validation_*.csv`, `reports/v2_voltarget.csv`):
+- Hourly 2025-26, point-in-time top-30 by 30d $ volume, crypto only: Sharpe 1.93 (halves 1.89/1.97). Old fixed list was 1.19 (look-ahead).
+- Funding (last 89 days): top-30 *received* ~1.5 bps/day; top-50 paid ~5.4 -> use top-30.
+- Daily 2018-2026, dead coins included (CoinMetrics), 10 bps costs: Sharpe 0.73, 6/8 years positive, losing years 2021 (alt-season squeeze) and 2023. **Realistic long-run expectation: Sharpe ~0.7, not 1.8.**
+- Vol targeting keeps Sharpe, cuts max drawdown ~-58% -> ~-35% at 20% target.
+Rules:
+- Universe at each signal: Bitget USDT crypto perps (excludes every contract Bitget flags isRwa=YES: stocks, ETFs, metals, oil), top-30 by trailing 30d dollar volume, >=60 days of history.
+- Score / portfolio: identical to v2 (5 fixed-sign factors, hysteresis k=5 band=4, 25% partial rebalance), 1-bar delay, 24h hold.
+- Sizing: multiply base weights by clip(0.20 / trailing-30d annualized strategy vol, 0.2, 2.0), vol taken from the same-rule backtest up to signal time.
+- P&L counts 6 bps per unit turnover and Bitget funding paid/received while held.
+- Kill/validate: 60 days -> stop if cum net <= 0; 120 days -> "validated" only if Sharpe >= 0.5 (long-history expectation ~0.7).

@@ -22,11 +22,25 @@ EXCLUDE = {"XAU", "XAG", "COPPER", "CL", "NVDA", "QQQ", "SPY", "COIN", "MSTR", "
            "GOOGL", "META", "AMZN", "AAPL", "SPX", "XAUT", "PAXG", "USDC", "NATGAS", "BRENT", "HOOD", "PLTR", "ORCL", "INTC", "NFLX"}
 
 
+def rwa_symbols() -> set[str]:
+    """Bitget flags stock/commodity/ETF perps as isRwa; cached to data/rwa.json."""
+    import json, requests
+    cache = ROOT / "data" / "rwa.json"
+    try:
+        d = requests.get("https://api.bitget.com/api/v2/mix/market/contracts", params={"productType": "usdt-futures"}, timeout=(10, 30)).json()["data"]
+        rwa = sorted({x["baseCoin"] for x in d if x.get("isRwa") == "YES"})
+        cache.write_text(json.dumps(rwa))
+    except Exception:  # noqa: BLE001
+        rwa = json.loads(cache.read_text()) if cache.exists() else []
+    return set(rwa) | EXCLUDE
+
+
 def load(crypto_only: bool = True):
     C, V = {}, {}
+    excl = rwa_symbols() if crypto_only else set()
     for f in glob.glob(str(ROOT / "data" / "bars" / "*.parquet")):
         s = Path(f).stem.replace("USDT", "")
-        if crypto_only and s in EXCLUDE:
+        if s in excl:
             continue
         d = pd.read_parquet(f)
         d = d[~d.index.duplicated()]
