@@ -1,6 +1,6 @@
 # PLAN.md — frozen plan (changes need owner OK, logged in DECISIONS.md)
 
-Status: **v1 APPROVED 2026-11-29** (D-008), with T5.7 added.
+Status: **v1 APPROVED 2026-11-29** (D-008), with T5.7 added. **v2 roadmap (T2–T6) added 2026-11-29 per owner instruction (D-020).** Phases 0–1 unchanged.
 Report = "Model-Trading-: What Kaggle Winners, the Literature, and Honest Validation Say..." Sections: §1 Kaggle, §2 evidence, §3 validation, §4 architecture, §5 X account.
 Model column: who runs the step (O = Opus, S = Sonnet, H = Haiku).
 Gate = stop and get owner OK before continuing.
@@ -20,52 +20,59 @@ Gate = stop and get owner OK before continuing.
 | T1.3 | Shared signal schema + adapters | CLAUDE.md schema | `stack/schema.py`, one adapter per existing layer | Each layer emits `timestamp, asset, signal, confidence`; schema test passes | S |
 | T1.4 | Test scaffold | — | `tests/` with pytest smoke tests per package | `pytest -q` green | H |
 
-## Phase 2 — Validation harness (report §3), built once
-| # | Task | Acceptance test | M |
-|---|---|---|---|
-| T2.1 | CPCV splitter: N=10 groups, k=2 (45 splits), purge = label horizon, embargo = max(1% of samples, 1 day) | Unit test: no training label overlaps any test window; 45 splits; embargo honoured | S |
-| T2.2 | Deflated Sharpe (Bailey & López de Prado 2014) with full trial count from TRIAL_LOG.md + effective-N estimate; PBO via CSCV (Bailey, Borwein, López de Prado, Zhu 2017) | Reproduces textbook examples; known-null strategy gives DSR < 0.95, PBO ≈ 0.5 | S, review O |
-| T2.3 | Hansen SPA vs buy-and-hold BTC and 60/40 BTC/GLD | Known-null gives p > 0.1; injected-alpha series gives p < 0.05 | S |
-| T2.4 | Stationary block bootstrap, 10,000 paths, block ~1–3 months for daily | Outputs 5th-pct Sharpe, max-DD distribution, P(losing year); deterministic with seed | S |
-| T2.5 | Stress suite: costs ×2, +1-bar delay, carve-outs (2018 bear, Mar 2020, 2022 LUNA/FTT, 2024 carry compression), spreads ×3 when DVOL high | One call returns a table for any strategy | S |
-| T2.6 | Harness acceptance: run Layer D (existing) and the 20-ETF TSMOM through it | Full report card produced for both; numbers logged in TRIAL_LOG.md. **Gate:** owner reviews before any layer is rebuilt | O |
+## Plan v2 (2026-11-29, D-020) — remaining roadmap
+Model column: O = Opus, S = Sonnet, H = Haiku. "Dep" = tasks that must be done first. Gate = stop for owner OK.
+Every T3–T5 result appends its configurations to `prereg/TRIAL_LOG.md` before it is reported (CLAUDE.md).
 
-## Phase 3 — Layers (report §4). Each starts with a plain-language method note and waits for OK. **Gate per layer.**
-| # | Task | Spec from report | Acceptance test | M |
-|---|---|---|---|---|
-| T3.1 | Layer D factor blend through harness | 5 factors, rank-based equal weights, hysteresis, vol targeting | Harness report card; kill criteria evaluated | S, review O |
-| T3.2 | Layer B trend | TS momentum on 1/3/6/12-month lookbacks, equal ex-ante vol per asset (MOP), weekly rebalance with hysteresis; universe per D-OPEN-6 | Harness report card | S, review O |
-| T3.3 | Layer A regime | <=10 inputs: VIX, DVOL, DXY trend, credit/financial conditions (FRED), funding z, stablecoin supply growth, gold/BTC trend (+ OI growth if data exists); 2–3 state Gaussian HMM or logistic, re-estimated walk-forward → p_t in [0,1] | p_t series; harness shows p_t-scaled exposure vs unscaled | O design, S build |
-| T3.4 | Layer C alt-pool cross-section | Target: forward 6–24h return residualized vs pool, cross-sectionally ranked. Features: multi-horizon returns, reversal, realized vol, volume/illiquidity, funding level/change, OI change (if available), cross-sectional mean/deviation per timestamp. Models: LightGBM + CatBoost + 3-layer MLP (Gaussian noise, dropout, loss 0.6·MSE + 0.4·Pearson), 5 seeds each. Keep features stable in >=4/6 folds. Must survive 1-bar delay. | Harness report card incl. +1-bar delay; fold-stability table | O design, S build |
-| T3.5 | Layer E stack and sizing | Constrained ridge or equal-risk on purged OOS predictions only; sleeve cap 40% risk; vol target 10–15% × p_t; <=0.25 Kelly; 2× leverage cap; per-asset cap; no-trade band: expected alpha > 2× round-trip cost (~19 bps) | Harness report card for the full book | O |
-| T3.6 | Kill-criteria verdict | DSR < 0.95 or PBO > 0.4 → do not deploy | Written verdict in STATUS.md + DECISIONS.md. **Gate.** | O |
+## T2 — Validation harness (`validation/`, built once, every layer uses it). Report §3, prereg §1.
+| # | Task | Inputs | Outputs | Acceptance test | Dep | M |
+|---|---|---|---|---|---|---|
+| T2.1 | CPCV splitter | timestamp index, label horizon, N=10, k=2 | `validation/cpcv.py`: 45 (train, test) splits + the 9 reassembled backtest paths | Unit tests: 45 splits; no train sample whose label window [t, t+h] overlaps any test group (purge = label horizon); embargo after each test group = max(1% of samples, 1 day), or 1 month when the label uses monthly lookbacks (prereg §1, overrides "≥1 day"); every sample tested exactly k times | T1.4 | S |
+| T2.2 | Deflated Sharpe | return series, trial count from TRIAL_LOG | `validation/dsr.py`: DSR (Bailey & López de Prado 2014), `trial_count()` = 1,199 + rows appended after registration | Unit tests: N read from TRIAL_LOG and never < 1,199; matches a hand-computed reference case to 1e-6; skew/kurtosis terms included | T1.4 | S |
+| T2.3 | PBO via CSCV | T × configs return matrix | `validation/pbo.py`: PBO (Bailey, Borwein, López de Prado, Zhu 2017), S = 16 blocks, all 12,870 combinations | Unit tests: identical-noise configs → PBO ≈ 0.5 (0.35–0.65); one planted-edge config among noise → PBO < 0.1 | T1.4 | S |
+| T2.4 | Hansen SPA | strategy returns, benchmark returns | `validation/spa.py`: SPA p-value vs buy-and-hold BTC and vs 60/40 BTC/GLD (daily rebalanced), stationary-bootstrap based | Unit tests: noise vs benchmark → p > 0.1; planted alpha → p < 0.05 | T2.5 | S |
+| T2.5 | Stationary block bootstrap | daily return series | `validation/bootstrap.py`: 10,000 paths, mean block 21 days; 5th-pct Sharpe, max-DD median and 95th pct, P(losing year) | Deterministic with seed; mean block length within ±10% of 21; reproduces analytic Sharpe of an i.i.d. series within sampling error | T1.4 | S |
+| T2.6 | Stress harness | strategy weights + asset returns + cost model | `validation/stress.py`: costs ×2, +1-bar delay, carve-outs 2018-01-01..12-31, 2020-02-15..04-30, 2022-05-01..12-31, 2024-01-01..12-31, spreads ×3 when BTC DVOL > its 90th pct (prereg §1) | Unit tests: delay shifts weights by exactly one bar; cost ×2 doubles cost drag exactly; carve-out dates exact | T2.7 | S |
+| T2.7 | Cost model | weights, prices, dollar volume, funding | `validation/costs.py`: Hyperliquid perps 9.5 bps/fill + realized funding + slippage Y·σ_daily·sqrt(Q/ADV), Y=1; non-Hyperliquid 5 bps/fill + slippage + short borrow (CRWV 3%/yr, others 0.5%/yr) (D-012, D-014) | Unit tests: each component computed by hand on a 3-asset toy matches to 1e-9 | T1.4 | S |
+| T2.8 | Harness acceptance on synthetic data | synthetic panel with a planted edge; pure-noise panel | `validation/report_card.py` (one call → full card) + `reports/harness_acceptance.md` | Planted edge: median CPCV Sharpe > 0, ≥ 60% splits positive, PBO ≤ 0.4, SPA p < 0.05, DSR ≥ 0.95 at N = 1. Pure noise: DSR < 0.95 at N = 1,199, PBO ≈ 0.5, SPA p > 0.1. Both cards logged; synthetic trials are NOT added to the DSR count (they are tests, not strategy trials). **Gate:** owner reviews before T3 | T2.1–T2.7 | O review, S build |
 
-## Phase 4 — Paper track (only if T3.6 passes)
-| # | Task | Acceptance test | M |
-|---|---|---|---|
-| T4.1 | Hyperliquid price + funding connector; fills at real HL prices + 9.5 bps/fill | Reconciles with HL candles for a sample day | S |
-| T4.2 | Signal commit: every signal written + SHA-256 hashed + git-committed before its fill time | Hash in ledger matches committed file | S |
-| T4.3 | 90-day paper run with live kill monitors (paper Sharpe < bootstrap 5th pct at day 90 → stop; DD > 1.5× bootstrap median max DD → zero; Layer C 60d IC < 0 two months running → disable C; data leak → public reset). **Not stopped early for losses.** | Daily ledger complete; monitors logged | H runs, O reviews weekly |
+## T3 — Layer C rebuild (`xsection/`, alt-pool cross-section). Prereg §2 Layer C, report §4. Method note + owner OK before T3.1 (CLAUDE.md).
+| # | Task | Inputs | Outputs | Acceptance test | Dep | M |
+|---|---|---|---|---|---|---|
+| T3.1 | Target | hourly bars, PIT top-30 universe (isRwa excluded) | forward 6/12/24 h return residualized vs equal-weight pool, cross-sectionally ranked | Unit tests: target at t uses only bars after t+1-bar delay; ranks in [0,1]; pool mean of residuals = 0 | T2.8 | S |
+| T3.2 | Features | hourly bars, Bitget/HL funding | frozen prereg feature list incl. cross-sectional mean and deviation per timestamp | Feature list equals prereg §2 exactly; no feature uses data after t | T3.1 | S |
+| T3.3 | Nested feature-stability selection | features, CPCV splits | selection inside each CPCV training set only (6 inner rolling folds, keep top-half gain rank in ≥ 4/6) (D-012) | Test: selection never sees test-group rows; per-split feature lists saved | T3.2, T2.1 | S |
+| T3.4 | Models | selected features | LightGBM + CatBoost + 3-layer MLP (noise, dropout, BatchNorm, loss 0.6·MSE + 0.4·(1−Pearson)), 5 seeds each, equal blend. LightGBM `deterministic=True, force_row_wise=True`, fixed threads (D-019) | Two identical runs give bit-identical LightGBM predictions | T3.3 | O design, S build |
+| T3.5 | Harness run | OOS predictions → signals (schema) → long/short book with costs | report card; 12 configs appended to TRIAL_LOG | Prereg §4 per-layer rules evaluated and reported PASS/FAIL per config | T3.4 | S, O review |
+| T3.6 | 1-bar delay check | T3.5 books | +1 extra bar of delay stress | Rule 5 of prereg §4 reported; layer excluded if it fails | T3.5 | S |
 
-## Phase 5 — X bot (report §5). Starts after T2.6; build in parallel with Phase 3
-| # | Task | Acceptance test | M |
-|---|---|---|---|
-| T5.1 | Account checklist (owner executes): bot account, "Automated" label linked to owner's account, bio says who runs it, pinned methodology/track-record post, link in bio only | Checklist signed off by owner | O |
-| T5.2 | Posting client on X API pay-per-use ($0.015/post, $0.20 with URL), link-free posts, budget guard alerts at $25/month and hard-stops | Dry-run mode logs cost; guard trips in test | S |
-| T5.3 | Templates + rule linter: model state/research only; no imperatives (buy/sell/get in), no price targets, no 🚀/"don't miss", no personalized replies; every signal post includes confidence and running P&L; position disclosure flag | Linter rejects a test set of bad posts, passes good ones | S |
-| T5.4 | Publish pipeline: signal committed + hashed → post; daily ledger post; weekly scorecard (hit rate, Sharpe-to-date, max DD vs bootstrap band); monthly "what didn't work" thread | End-to-end dry run produces the four post types | S |
-| T5.5 | Sentiment reader: curated X List (50–100 accounts), capped reads per run (e.g. 300), cached; LLM classification (bullish/bearish/neutral, asset, confidence, sarcasm) → daily crowd index per asset; run as a feature through the harness | Cost per day logged; index stored; harness verdict logged (expect contrarian/crowding use only) | S, review O |
-| T5.7 | Post images: render a clear picture of the model's current state for each post type (regime probability gauge, layer signals, positions, running P&L with bootstrap band, factor-space view) from the committed signal file; plain-language captions | Images render headless from a committed signal file; owner approves the visual style | S |
-| T5.6 | 30 days silent operation (posting to a private log, not X) | 30 consecutive days, no linter or budget failures. **Gate:** owner decides go-public | H |
+## T4 — Layers A, B, D. Prereg §2. Method note + owner OK before each layer.
+| # | Task | Inputs | Outputs | Acceptance test | Dep | M |
+|---|---|---|---|---|---|---|
+| T4.1 | Layer A regime (`regime/`) | 8 prereg inputs (FRED, Deribit, DXY, DefiLlama, gold/BTC) | p_t from 2-state HMM, 3-state HMM, logistic; walk-forward monthly refit | 3 configs logged; scaled-vs-unscaled test on the 9-name risk-on basket (BTC, ETH, CRWV, MU, AMD, AVGO, CEG, DLR, FCX, equal risk; D-014), prereg §4 rules on the difference | T2.8 | O design, S build |
+| T4.2 | Layer B trend (`trend/`) | 11-asset basket daily; 20 ETFs | 1/3/6/12-month sign blend, equal vol, weekly rebalance with 25% hysteresis; 20-ETF benchmark | 2 configs logged; prereg §4 rules; non-Hyperliquid costs per D-014 | T2.8 | S, O review |
+| T4.3 | Layer D factors (`factors/`) | existing rules | report card, flagged "reported only" | Wired into the schema and the harness; excluded from all pass/fail evidence (prereg §2) | T2.8 | S |
 
-## Phase 6 — Business plan (business/BUSINESS_PLAN.md)
-| # | Task | Acceptance test | M |
-|---|---|---|---|
-| T6.1 | Outline | Owner approves outline | O |
-| T6.2 | Draft (alongside Phase 3): positioning, audience plan, revenue paths, cost model, kill/pivot criteria, milestones | Every claim cited to the report or a source, assumptions marked | O |
-| T6.3 | Verify X monetization terms on X's own help pages (report says Creator Revenue Sharing may have been replaced on 2026-09-07; secondary sources only) | Quotes + URLs + date checked | S |
-| T6.4 | Compliance section: ESMA/MAR, BaFin (owner resides in Germany), Canada CSA/CIRO (owner is Canadian); "disclaimers don't protect you" | Each rule quoted with source; marked "not legal advice" | O |
-| T6.5 | Finalize after 30 days of bot data | Low/base/high revenue cases filled with real follower/impression data | O |
+## T5 — Stack, bot, paper track. Prereg §2 Layer E, §3–§5; report §5.
+| # | Task | Inputs | Outputs | Acceptance test | Dep | M |
+|---|---|---|---|---|---|---|
+| T5.1 | Layer E stack (`stack/`) | purged OOS signals of passing layers (+ D reported separately) | equal-risk and constrained-ridge books; sleeve ≤ 40% risk; vol target 12% × p_t; Kelly ≤ 0.25; gross ≤ 2×; per-asset ≤ 20%; no-trade band 2 × 19 bps | 2 configs logged; constraints asserted in tests | T3.6, T4.1–T4.3 | O |
+| T5.2 | Portfolio gate | stacked book | DSR (N = 1,199 + running total) and book PBO | DSR ≥ 0.95 and PBO ≤ 0.4 → may proceed to T5.8; otherwise stop and report. **Gate** | T5.1 | O |
+| T5.3 | Wording/compliance checker (`bot/`) | draft posts | linter: no imperatives (buy/sell/get in), no price targets, no 🚀/"don't miss", no personalized replies; requires confidence + running P&L on signal posts; direction tag "[position: long|short X]" when the owner holds X (D-013, D-014) | Rejects a fixed bad-post test set, passes a good-post set | T1.4 | S |
+| T5.4 | Posting pipeline | signal files | X API pay-per-use client (dry-run default), budget alert at $25/month with hard stop, link-free posts, signal committed + SHA-256 hashed before posting; account checklist for the owner (Automated label, plain bio naming the owner, D-009) | Dry run logs cost per post; budget guard trips in test; hash in ledger matches committed file | T5.3 | S |
+| T5.5 | Sentiment reader | curated X List (50–100 accounts) | capped reads per run (e.g. 300), cached; LLM classification (bullish/bearish/neutral, asset, confidence, sarcasm) → daily crowd index; tested as a feature through the harness | Cost per day logged; harness verdict logged; never used as a direct signal unless it passes | T5.4, T2.8 | S, O review |
+| T5.6 | Ledger + scorecards | paper fills | daily ledger, weekly scorecard (hit rate, Sharpe-to-date, max DD vs bootstrap band), monthly "what didn't work" thread generator | Generated from a fixture ledger; numbers recomputed independently | T5.4 | S |
+| T5.7 | Post images | committed signal file | images: risk-on gauge, positions, running P&L with bootstrap band, factor-space view; plain captions (D-011) | Render headless from a fixture; owner approves style | T5.6 | S |
+| T5.8 | 90-day paper track | real Hyperliquid prices + funding, full cost model | live fake-money book; kill monitors from prereg §3 | Runs 90 days, not stopped early for ordinary losses; detects breakage only, never used to claim an edge (D-012). Starts only if T5.2 passed. **Gate** to start | T5.2, T5.6 | H runs, O weekly review |
+| T5.9 | 30-day silent run | bot pipeline | posts written to a private log, not X | 30 consecutive days with no linter or budget failure. **Gate:** owner decides go-public (public posting is irreversible) | T5.4–T5.7 | H |
+
+## T6 — Business plan
+| # | Task | Inputs | Outputs | Acceptance test | Dep | M |
+|---|---|---|---|---|---|---|
+| T6.1 | Draft | outline, report | full `business/BUSINESS_PLAN.md` with assumptions marked | Every claim cited; low/base/high cases present | — | O |
+| T6.2 | Verify X monetization terms | X help pages | quotes + URLs + check date | Current terms confirmed from X's own pages | — | S |
+| T6.3 | Compliance re-check | current ESMA, BaFin, CSA/CIRO guidance (re-checked, not assumed from the Nov 2026 report) | compliance section with sources and access dates, marked "not legal advice" | Each rule quoted with source and date | — | O |
+| T6.4 | Finalize | 30 days of bot data from T5.9 | final plan, revenue cases filled with real data | Owner sign-off | T5.9 | O |
 
 ## Out of scope (until a task says otherwise)
 Real money or exchange keys · paid signals (needs a securities lawyer first) · new data vendors that cost money · sub-hour horizons (report §4) · more than 10 regime inputs.
