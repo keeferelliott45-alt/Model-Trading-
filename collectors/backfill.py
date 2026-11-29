@@ -1,9 +1,9 @@
 """Backfill history (prices, macro, on-chain, funding) into the store from the connector registry."""
 from __future__ import annotations
 
-from data_connectors.funding_connector import fetch_funding
-from data_connectors.macro import load_all
-from data_connectors.price_connector import fetch_prices
+from connectors.sources.funding_connector import fetch_funding
+from connectors.sources.macro import load_all
+from connectors.sources.price_connector import fetch_prices
 from store.db import put_series
 from research.features import ASSETS
 from research.replicate_coins import COINS

@@ -14,7 +14,7 @@ import requests
 
 logger = logging.getLogger("macro")
 UA = {"User-Agent": "model-trading-research/1.0"}
-CACHE = Path(__file__).resolve().parents[1] / "cache"
+CACHE = Path(__file__).resolve().parents[2] / "cache"
 
 
 def _get(url: str, params=None, tries: int = 4, timeout: int = 40) -> requests.Response:

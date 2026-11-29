@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from data_connectors.price_connector import fetch_prices
+from connectors.sources.price_connector import fetch_prices
 from research.replicate_coins import COINS
 
 COST = 0.0040  # 40 bps round trip per leg pair (alt + BTC hedge), conservative for liquid alts

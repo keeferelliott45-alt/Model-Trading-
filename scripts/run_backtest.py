@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from backtest.grid import run_grid, summarize  # noqa: E402
-from data_connectors.price_connector import PriceFetchError, fetch_prices  # noqa: E402
+from connectors.sources.price_connector import PriceFetchError, fetch_prices  # noqa: E402
 from signals.regime import build_returns, regime_score  # noqa: E402
 
 

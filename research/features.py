@@ -4,9 +4,9 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from data_connectors.macro import load_all
-from data_connectors.price_connector import fetch_prices
-from data_connectors.funding_connector import fetch_funding
+from connectors.sources.macro import load_all
+from connectors.sources.price_connector import fetch_prices
+from connectors.sources.funding_connector import fetch_funding
 
 HALVINGS = pd.to_datetime(["2012-11-28", "2016-07-09", "2020-05-11", "2024-04-19"])
 ASSETS = ["BTC-USD", "ETH-USD", "CRWV", "MU", "AMD", "AVGO", "CEG", "FCX", "GLD", "SLV", "DLR"]

@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from backtest.grid import _forward_returns, _non_overlapping  # noqa: E402
-from data_connectors.funding_connector import fetch_funding  # noqa: E402
-from data_connectors.price_connector import fetch_prices  # noqa: E402
+from connectors.sources.funding_connector import fetch_funding  # noqa: E402
+from connectors.sources.price_connector import fetch_prices  # noqa: E402
 from signals.regime import build_returns, regime_score, rolling_regression_residuals  # noqa: E402
 
 cfg = yaml.safe_load((ROOT / "config" / "basket.yaml").read_text())

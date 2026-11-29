@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from data_connectors.price_connector import fetch_prices
+from connectors.sources.price_connector import fetch_prices
 
 COINS = ["SOL", "BNB", "XRP", "DOGE", "ADA", "LINK", "AVAX", "LTC", "BCH", "XLM", "TRX", "DOT", "ATOM", "ETC", "XMR", "UNI", "AAVE", "NEAR", "ALGO", "FIL"]
 HORIZONS = (5, 10, 20)
