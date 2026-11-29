@@ -1,6 +1,6 @@
 # STATUS.md — session handoff (update last, every session)
 
-**Updated:** 2026-11-29 · **Current task:** Plan v2 (D-020) then T2 harness batch. Phase 0 and Phase 1 (T1.1–T1.4) complete.
+**Updated:** 2026-11-29 · **Current task:** T2.8 gate — owner reviews the harness (reports/harness_acceptance.md) before T3 (Layer C) starts. Phases 0, 1, 2 complete.
 
 ## Done
 - Phase 0 run: report (13 pages) and repo read.
@@ -11,14 +11,17 @@
 - T1.1 (D-015): connector code moved to connectors/ (sources, collectors, store) in 3 commits 9da010f, 7709a1b, d001e7a by Haiku from briefs/T1.1-haiku.md; orchestrator re-ran the acceptance tests: imports OK, no old import paths, data paths unchanged, collectors write to data/, data/info.db and data/raw/ still ignored, no data files committed.
 - T1.2: 7 move commits eb8387c..700b6e3 (Haiku, briefs/T1.2-haiku.md). Verification per D-016 in reports/T1.2_verification.md: (a) 27/27 PASS (hourly grid via D-019 noise rule); (b) 22/27 match committed reports, 5 hourly-pool files differ by data drift; paper ledgers unchanged. README paths fixed; TRIAL_LOG path note appended.
 - Process: D-017 batch cadence, D-018 push gating.
+- Plan v2 roadmap T2–T6 (D-020, 15057b5). D-021 DSR variance term, D-022 $100k slippage book.
+- T2 harness (Sonnet, briefs/T2-sonnet.md): validation/{cpcv,dsr,pbo,bootstrap,spa,costs,stress,report_card}.py, 8 task commits 587c518..ddda3cc + fixes e4e0a2d (CPCV purge over the full label span) and ed55429 (20-seed PBO acceptance), both per D-023. Suite 95 passed. Acceptance: planted edge PASS (median split Sharpe 8.66, 100% splits > 0, PBO 0.000, DSR 1.00, SPA p 0.000), pure noise REJECT (DSR 0.000 at N=1,199, 20-seed mean PBO 0.502, SPA p 1.0).
 - T1.3: stack/schema.py + adapters for factors/trend/xsection, 19 tests (Sonnet, b97a727). T1.4: smoke tests, full suite 57 passed in ~2 s (Haiku, aac67ed). Both re-verified by orchestrator.
 - T0.3: prereg/PREREG_2026-12.md signed by owner 2026-11-29 (rev 3 + Layer A 9-name basket), tagged `prereg-v1`. DSR trial count 1,199 + later trials.
 
 ## Next
-1. Plan v2 roadmap (D-020) committed.
-2. T2 harness batch (T2.1–T2.8), gate at T2.8.
+1. Owner reviews harness acceptance (T2.8 gate).
+2. T3 Layer C: method note in plain terms, owner OK, then T3.1–T3.6 (deterministic LightGBM per D-019).
 
 ## Blockers
+- T2.8 gate: owner review of the harness before T3.
 - Tag `prereg-v1` exists locally on commit 70301aa but GitHub refused the tag push from this session (HTTP 403, session policy). Owner to create it: GitHub → Releases → new tag `prereg-v1` on commit 70301aa, or push it from a local clone.
 
 ## Parking lot
