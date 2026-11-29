@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
-from collectors import bars
+from connectors.collectors import bars
 import research.hourly as H
 from research.portfolio_core import factor_score, hysteresis_target
 

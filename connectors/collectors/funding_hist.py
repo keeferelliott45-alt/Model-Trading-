@@ -9,8 +9,8 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-OUT = Path(__file__).resolve().parents[1] / "data" / "funding"
-BARS = Path(__file__).resolve().parents[1] / "data" / "bars"
+OUT = Path(__file__).resolve().parents[2] / "data" / "funding"
+BARS = Path(__file__).resolve().parents[2] / "data" / "bars"
 URL = "https://api.hyperliquid.xyz/info"
 
 

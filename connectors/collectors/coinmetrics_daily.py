@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-OUT = Path(__file__).resolve().parents[1] / "data" / "cm_daily.parquet"
+OUT = Path(__file__).resolve().parents[2] / "data" / "cm_daily.parquet"
 API = "https://community-api.coinmetrics.io/v4"
 
 

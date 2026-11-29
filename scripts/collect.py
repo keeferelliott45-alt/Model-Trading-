@@ -3,7 +3,7 @@ import sys, time, traceback
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from store.db import connect, now
-from collectors.snapshots import LIVE, DAILY
+from connectors.collectors.snapshots import LIVE, DAILY
 
 def main():
     con = connect()
@@ -11,7 +11,7 @@ def main():
     if "--daily" in sys.argv or "--backfill" in sys.argv:
         jobs.update(DAILY)
     if "--backfill" in sys.argv:
-        from collectors import backfill
+        from connectors.collectors import backfill
         jobs["backfill"] = backfill.run
     bad = 0
     for name, fn in jobs.items():

@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-OUT = Path(__file__).resolve().parents[1] / "data" / "bars"
+OUT = Path(__file__).resolve().parents[2] / "data" / "bars"
 U = "https://api.bitget.com/api/v2/mix/market"
 
 

@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 warnings.filterwarnings("ignore")
 import lightgbm as lgb, numpy as np, pandas as pd
-from collectors import bars
+from connectors.collectors import bars
 from research.hourly import build
 from store.db import connect, now
 
