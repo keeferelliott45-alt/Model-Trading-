@@ -1,6 +1,6 @@
 # STATUS.md — session handoff (update last, every session)
 
-**Updated:** 2026-11-29 · **Current task:** T0.3 (pre-registration) — draft written, waiting for owner sign-off (gate). T0.1 and T0.2 done.
+**Updated:** 2026-11-29 · **Current task:** T1.1 (split code from data). Phase 0 complete: T0.1, T0.2, T0.3 done; prereg signed and tagged `prereg-v1`.
 
 ## Done
 - Phase 0 run: report (13 pages) and repo read.
@@ -8,15 +8,15 @@
 - No model code written. No files moved yet (moves are T1.1–T1.2).
 - PLAN.md v1 approved (D-008); bot identity, disclaimers, post images, autonomy decided (D-009…D-011); T5.7 added.
 - T0.2: trial log verified complete against git history (1,178 configurations).
-- T0.3: prereg/PREREG_2026-12.md drafted.
+- T0.3: prereg/PREREG_2026-12.md signed by owner 2026-11-29 (rev 3 + Layer A 9-name basket), tagged `prereg-v1`. DSR trial count 1,199 + later trials.
 
 ## Next
-1. Owner signs prereg/PREREG_2026-12.md → commit, tag `prereg-v1`.
+1. T1.1 split code from data (Haiku, briefed).
 2. T1.1 → T1.4 restructure (Haiku/Sonnet, no behaviour change).
 3. T2 harness.
 
 ## Blockers
-- Owner sign-off on the pre-registration.
+- None.
 
 ## Parking lot
 - Open-interest history source (needs key: Coinalyze/CoinGlass) — D-OPEN-5.
