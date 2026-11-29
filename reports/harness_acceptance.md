@@ -1,8 +1,15 @@
 # Harness acceptance (synthetic, seed 7, 2,000 days x 20 assets)
 
-Synthetic data only; not a strategy trial (nothing appended to TRIAL_LOG).
+Synthetic data only; not a strategy trial (nothing appended to TRIAL_LOG). Single-seed-7 PBO in the cards is informational; PBO gates use the 20-seed means.
 
-**Planted edge: PASS** (rules 1-5 True, SPA p_consistent < 0.05 vs both benchmarks, DSR >= 0.95 at N=1)
+### Multi-seed PBO (harness seeds 0..19, D-023)
+
+| case | mean | min | max | gate |
+|---|---|---|---|---|
+| planted edge | 0.000 | 0.000 | 0.000 | mean < 0.10 |
+| noise | 0.502 | 0.202 | 0.936 | mean in [0.40, 0.60] |
+
+**Planted edge: PASS** (rules 1-5 True with rule 3 gated on 20-seed mean PBO < 0.10, SPA p_consistent < 0.05 vs both benchmarks, DSR >= 0.95 at N=1)
 
 ### Planted edge (N=1)
 
@@ -30,7 +37,7 @@ Synthetic data only; not a strategy trial (nothing appended to TRIAL_LOG).
 | rule5 | PASS |
 | all rules | PASS |
 
-**Pure noise: FAIL (not rejected as required)** (DSR < 0.95 at N=1,199, PBO in [0.3,0.7], SPA p_consistent > 0.1)
+**Pure noise: REJECT** (DSR < 0.95 at N=1,199, 20-seed mean PBO in [0.40,0.60], SPA p_consistent > 0.1)
 
 ### Pure noise (N=1,199)
 
