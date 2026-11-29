@@ -47,6 +47,7 @@ Every layer emits the same schema so `stack/` can plug it in unchanged:
 - Bars are timestamped by open time; only fully closed bars are used.
 - No result is reported without its trial being appended to `prereg/TRIAL_LOG.md`.
 - Fake money only. No exchange keys, no order placement.
+- Pushes gate on the task's stated check passing, no exceptions, even mid-batch (D-018). If an instruction to push conflicts with an unfinished check, confirm first.
 - One commit per task step, message starts with the task number, e.g. `T1.2: move tsmom into trend/`.
 
 ## Scope discipline
