@@ -1,19 +1,22 @@
 # STATUS.md — session handoff (update last, every session)
 
-**Updated:** 2026-11-29 · **Current task:** T0.1 (control files + skeleton) — waiting for owner approval of PLAN.md and the business plan outline.
+**Updated:** 2026-11-29 · **Current task:** T0.3 (pre-registration) — draft written, waiting for owner sign-off (gate). T0.1 and T0.2 done.
 
 ## Done
 - Phase 0 run: report (13 pages) and repo read.
 - Created CLAUDE.md (rules, architecture, Phase 0 protocol, model routing), PLAN.md (draft v1), DECISIONS.md (7 accepted, 8 open), briefs/TEMPLATE.md, prereg/TRIAL_LOG.md (backfilled: 1,178 configurations), business/BUSINESS_PLAN.md outline, empty layer folders (regime, trend, xsection, factors, stack, validation, bot).
 - No model code written. No files moved yet (moves are T1.1–T1.2).
+- PLAN.md v1 approved (D-008); bot identity, disclaimers, post images, autonomy decided (D-009…D-011); T5.7 added.
+- T0.2: trial log verified complete against git history (1,178 configurations).
+- T0.3: prereg/PREREG_2026-12.md drafted.
 
 ## Next
-1. Owner approves PLAN.md and business outline; decides D-OPEN-1 … D-OPEN-8.
-2. T0.2: confirm trial log completeness. T0.3: write and freeze prereg (gate).
-3. T1.1 → T1.4 restructure.
+1. Owner signs prereg/PREREG_2026-12.md → commit, tag `prereg-v1`.
+2. T1.1 → T1.4 restructure (Haiku/Sonnet, no behaviour change).
+3. T2 harness.
 
 ## Blockers
-- Owner decisions D-OPEN-1 (holdout), D-OPEN-2 (costs/venue), D-OPEN-6 (Layer B universe), D-OPEN-8 (human X handle).
+- Owner sign-off on the pre-registration.
 
 ## Parking lot
 - Open-interest history source (needs key: Coinalyze/CoinGlass) — D-OPEN-5.

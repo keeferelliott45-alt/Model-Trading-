@@ -43,3 +43,5 @@ Report errata (D-OPEN-3): no "pairs" test exists in this repo; the funding/carry
 ## New trials (append below, newest last)
 | id | date | family | universe / data | configs | best result | verdict | source |
 |---|---|---|---|---|---|---|---|
+
+_T0.2 verification 2026-11-29: all experiment commits 33429e0..4387004 map to rows above; the funding-feature option (48b2db8) was never run, so it is not a trial. Total stays 1,178._

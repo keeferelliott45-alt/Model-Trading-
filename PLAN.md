@@ -1,6 +1,6 @@
 # PLAN.md — frozen plan (changes need owner OK, logged in DECISIONS.md)
 
-Status: **DRAFT v1, awaiting owner approval** (2026-11-29).
+Status: **v1 APPROVED 2026-11-29** (D-008), with T5.7 added.
 Report = "Model-Trading-: What Kaggle Winners, the Literature, and Honest Validation Say..." Sections: §1 Kaggle, §2 evidence, §3 validation, §4 architecture, §5 X account.
 Model column: who runs the step (O = Opus, S = Sonnet, H = Haiku).
 Gate = stop and get owner OK before continuing.
@@ -55,6 +55,7 @@ Gate = stop and get owner OK before continuing.
 | T5.3 | Templates + rule linter: model state/research only; no imperatives (buy/sell/get in), no price targets, no 🚀/"don't miss", no personalized replies; every signal post includes confidence and running P&L; position disclosure flag | Linter rejects a test set of bad posts, passes good ones | S |
 | T5.4 | Publish pipeline: signal committed + hashed → post; daily ledger post; weekly scorecard (hit rate, Sharpe-to-date, max DD vs bootstrap band); monthly "what didn't work" thread | End-to-end dry run produces the four post types | S |
 | T5.5 | Sentiment reader: curated X List (50–100 accounts), capped reads per run (e.g. 300), cached; LLM classification (bullish/bearish/neutral, asset, confidence, sarcasm) → daily crowd index per asset; run as a feature through the harness | Cost per day logged; index stored; harness verdict logged (expect contrarian/crowding use only) | S, review O |
+| T5.7 | Post images: render a clear picture of the model's current state for each post type (regime probability gauge, layer signals, positions, running P&L with bootstrap band, factor-space view) from the committed signal file; plain-language captions | Images render headless from a committed signal file; owner approves the visual style | S |
 | T5.6 | 30 days silent operation (posting to a private log, not X) | 30 consecutive days, no linter or budget failures. **Gate:** owner decides go-public | H |
 
 ## Phase 6 — Business plan (business/BUSINESS_PLAN.md)
