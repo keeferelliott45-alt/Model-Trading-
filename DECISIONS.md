@@ -26,6 +26,8 @@
 
 - **D-018 (2026-11-29, process note)** Pushes gate on their stated check passing, no exceptions, even mid-batch. "Hold until X passes" means hold; never push early and plan to patch if wrong. Trigger: T1.2 commits were pushed (38a7c85) before check (a) finished; the owner's one-word "push" should have been read against the standing hold rule and confirmed first.
 
+- **D-019 (2026-11-29)** Multi-threaded LightGBM is not bit-reproducible run to run. For any move/refactor check (D-016 (a)), a component that trains LightGBM passes if its old-vs-new differences are no larger than old-vs-old differences from re-running the old code on the same snapshot. Evidence: T1.2 hourly grid, old vs old 4 cells (max 0.1 bps), old run 2 vs new 0 cells; h24 prediction max diff 5.9e-4 in both. Follow-up: Layer C rebuild (T3.4) uses deterministic LightGBM (`deterministic=True`, `force_row_wise=True`, fixed threads) so future checks can require bit-identity.
+
 ## Open — need owner decision (proposed default in bold)
 _D-OPEN-1 … D-OPEN-8 resolved by D-008 and D-009 above; kept below for history._
 - **D-OPEN-1 Holdout.** Report wants the last 9–12 months untouched, but every month through Nov 2026 has already been examined in ~1,180 logged trials. Options: (a) **treat the 90-day forward paper track as the only true holdout and say so publicly**; (b) declare Dec 2025–Nov 2026 the holdout anyway (contaminated). Recommend (a).

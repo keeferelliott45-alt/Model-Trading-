@@ -1,6 +1,6 @@
 # STATUS.md — session handoff (update last, every session)
 
-**Updated:** 2026-11-29 · **Current task:** T1.2 (move layer logic into layer homes). T1.1 done. Phase 0 complete.
+**Updated:** 2026-11-29 · **Current task:** T1.3 (signal schema + adapters). T1.1, T1.2 done. Phase 0 complete.
 
 ## Done
 - Phase 0 run: report (13 pages) and repo read.
@@ -9,18 +9,19 @@
 - PLAN.md v1 approved (D-008); bot identity, disclaimers, post images, autonomy decided (D-009…D-011); T5.7 added.
 - T0.2: trial log verified complete against git history (1,178 configurations).
 - T1.1 (D-015): connector code moved to connectors/ (sources, collectors, store) in 3 commits 9da010f, 7709a1b, d001e7a by Haiku from briefs/T1.1-haiku.md; orchestrator re-ran the acceptance tests: imports OK, no old import paths, data paths unchanged, collectors write to data/, data/info.db and data/raw/ still ignored, no data files committed.
+- T1.2: 7 move commits eb8387c..700b6e3 (Haiku, briefs/T1.2-haiku.md). Verification per D-016 in reports/T1.2_verification.md: (a) 27/27 PASS (hourly grid via D-019 noise rule); (b) 22/27 match committed reports, 5 hourly-pool files differ by data drift; paper ledgers unchanged. README paths fixed; TRIAL_LOG path note appended.
+- Process: D-017 batch cadence, D-018 push gating.
 - T0.3: prereg/PREREG_2026-12.md signed by owner 2026-11-29 (rev 3 + Layer A 9-name basket), tagged `prereg-v1`. DSR trial count 1,199 + later trials.
 
 ## Next
-1. T1.2 move existing logic into layer folders; each move must reproduce its committed report numbers.
-2. T1.1 → T1.4 restructure (Haiku/Sonnet, no behaviour change).
-3. T2 harness.
+1. T1.3 schema + adapters (Sonnet), T1.4 tests (Haiku).
+2. Plan v2 roadmap (D-020), then T2 harness batch.
 
 ## Blockers
 - Tag `prereg-v1` exists locally on commit 70301aa but GitHub refused the tag push from this session (HTTP 403, session policy). Owner to create it: GitHub → Releases → new tag `prereg-v1` on commit 70301aa, or push it from a local clone.
 
 ## Parking lot
-- README.md and prereg/TRIAL_LOG.md still mention old paths (data_connectors/, collectors/); README fix belongs in T1.2's doc pass; TRIAL_LOG is append-only, so add a path note there instead of editing.
+- paper/SPEC.md (retired tracks) and prereg/PREREG_2026-12.md line 28 still cite pre-move paths; both are frozen documents, left as historical record.
 - Open-interest history source (needs key: Coinalyze/CoinGlass) — D-OPEN-5.
 - Real whale-wallet data (Etherscan/Arkham key).
 - Option skew/OI snapshots accumulate only while a collector runs; no scheduled job (GitHub Actions and scheduled tasks were blocked by the permission check earlier).
