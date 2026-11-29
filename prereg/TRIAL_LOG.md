@@ -1,0 +1,45 @@
+# TRIAL_LOG.md — append-only record of every experiment
+
+Rules: append only, never edit or delete a row. One row per experiment family; `configs` = number of distinct configurations evaluated (feeds the Deflated Sharpe trial count). Results are out-of-sample unless marked IS.
+Backfilled 2026-11-29 from `reports/`, `datastore/info.db` (hypotheses, ledger_tests) and git history. Costs before 2026-11-29 were 6–10 bps, not the 9.5 bps/fill now required.
+
+| id | date | family | universe / data | configs | best result | verdict | source |
+|---|---|---|---|---|---|---|---|
+| H1 | 2026-11-26 | Price-only regime residual mean reversion (report's Phase 1) | 11-asset basket, daily | 33 | 3/33 p<0.05, all continuation | rejected | business-plan PDF; reports/phase2_report.md |
+| H2 | 2026-11-26 | Residual grid 4 lookbacks × 6 horizons, BH/Bonferroni | 11-asset basket, daily | 261 | 16 raw sig (13 expected), 0 survive FDR | rejected | reports/grid_results.csv |
+| H3 | 2026-11-26 | Deribit funding regressor + crowding filter (carry/funding) | BTC, ETH daily | 144 | 6 raw sig (7 expected), 0 survive | rejected | reports/phase3_funding_results.csv |
+| E1 | 2026-11-26 | "After the move" event study × whale flow/MVRV/funding/sentiment/cycle | BTC, ETH daily | 111 | continuation candidate, 0 survive global FDR | rejected | reports/ledger.csv (E1) |
+| E2 | 2026-11-26 | Per-asset walk-forward LightGBM, 280 macro/on-chain features | 10 assets daily | 20 | IC ~0 OOS | rejected | reports/ledger.csv (E2) |
+| E3 | 2026-11-26 | Replication of shock continuation on 19 other coins (BTC-neutral) | alt coins daily | 9 | surge 20d +7.8% p=0.0001 (survivorship-biased) | candidate | reports/ledger.csv (E3) |
+| E4 | 2026-11-26 | Tradable alt-shock long-alt/short-BTC | alt coins daily | 2 | positive, dominated by 2021/2024, 2025 negative | weak | README |
+| E5 | 2026-11-26 | Regime splits of E4 (BTC>MA200, MVRV, F&G, etc.) | alt coins daily | 10 | edge only when BTC>MA200 | data-mined | README |
+| E6 | 2026-11-26 | Pooled daily cross-sectional LightGBM + momentum/reversal baselines | 21 coins daily | 10 | IC ~0.006, Sharpe ~0 | rejected | datastore hypotheses H6 |
+| E7 | 2026-11-26 | Pooled hourly cross-sectional LightGBM (G-Research style) | 27 Bitget perps hourly | 3 | IC 0.024 (6h, t=4.0), 0.035 (24h, t=3.3) — same-bar | real but thin | README |
+| E7b | 2026-11-26 | Portfolio construction grid on E7 predictions | 27 perps | 72 | 2nd-half Sharpe 2.2, 1st-half 0.3 (selected from 72) | overfit risk | reports/hourly_portfolio_grid.csv |
+| E8 | 2026-11-27 | BTC/ETH-only ablation (price/chain/cycle/deriv/sent/macro) | BTC, ETH daily | 42 | best perm p 0.07 | rejected | reports/btc_eth_ablation.csv |
+| E9 | 2026-11-27 | Pooled daily basket model, 3 targets × 4 feature sets + per-asset | 11-asset basket | 280 | xs IC ~0; per-asset hits = chance | rejected | reports/basket_pooled_*.csv |
+| E10 | 2026-11-27 | Pooled hourly basket model incl. stock/commodity perps | 17 perps | 3 | 6h IC 0.024 same-bar, gross ~0.5 bps | untradable | datastore H10 |
+| E11 | 2026-11-27 | Review: 1-bar delay × beta target × 2 universes × 2 horizons | alt pool + basket | 16 | alt pool 24h survives delay (IC 0.035, t=3.4, Sharpe 1.5–1.8); all basket and 6h configs die | alt 24h only | reports/e11_review.csv |
+| E12 | 2026-11-27 | Train on pool, trade only BTC/ETH | BTC, ETH | 3 | BTC IC 0.083 (t~2.1); ETH ~0; pair negative | weak | datastore H12 |
+| E13 | 2026-11-27 | Blend: LGBM, Ridge, 5 factors; equal/ICIR/stack/vol-scaled | alt pool hourly | 12 | equal blend IC 0.055 (t=4.3), net ~0 at naive turnover | IC up, P&L flat | reports/e13_blend.csv |
+| E14 | 2026-11-28 | Turnover-aware construction (top-k/score/hysteresis × EMA × partial) | alt pool hourly | 108 | factors-only + hysteresis + 25% partial Sharpe 1.58 (halves 1.82/1.30) — selected from 108 | selected (IS choice) | reports/e14_portfolio.csv |
+| V2a | 2026-11-28 | Point-in-time universe (fixed, top-20/30/50) | perps hourly, isRwa excluded | 4 | top-30 Sharpe 1.93 (halves 1.89/1.97) | kept top-30 | reports/v2_validation_universe.csv |
+| V2b | 2026-11-28 | Funding cost on last 89 days | top-30/50 | 2 | top-30 received +1.5 bps/day | kept top-30 | reports/v2_validation_funding.csv |
+| V2c | 2026-11-28 | Long history 2018–2026, dead coins (CoinMetrics), 10 bps | top-20/30/50 by mcap | 3 | top-30 Sharpe 0.73, 6/8 yrs positive | realistic ~0.7 | reports/v2_validation_longhistory.csv |
+| V2d | 2026-11-28 | Vol targeting (none/15/20/30%) | long history | 8 | same Sharpe, maxDD -58% → -28%/-36% | sizing only | reports/v2_voltarget.csv |
+| V3 | 2026-11-28 | Factor IC diagnostics by year | long history | 6 | low-vol t=10.1 (8/8 yrs); momentum -1.8; trend -3.2 | diagnostic | reports/factor_ic_daily_longhistory.csv |
+| V4 | 2026-11-28 | Signal set × dollar/beta-neutral, select 2018–22, holdout 2023–26 | long history | 6 | low-vol only 1.09/0.56; 5-factor 0.95/0.44; beta-neutral worse | low-vol slightly better | reports/v4_grid.csv |
+| V4b | 2026-11-28 | 5-factor/low-vol mixes | long history | 3 | 50/50 Sharpe 0.85 | no gain | session log |
+| TF1 | 2026-11-28 | Crypto factor rules on 60 US stocks/ETFs | daily 2016–2026 | 3 | Sharpe -0.49 / -0.53 / -0.17 | rejected | reports/tradfi_summary.csv |
+| TF2 | 2026-11-28 | Cross-asset TSMOM (MOP 12-1m, 10% vol per asset) | 20 ETFs daily 2008–2026 | 1 | Sharpe 0.41 (halves 0.39/0.44), 14/19 yrs, maxDD -8% | kept (diversifier) | reports/tsmom_daily.csv |
+| TF3 | 2026-11-28 | Crypto factors + TSMOM equal-risk mixes | 2019–2026 | 3 | 50/50 Sharpe 0.86, maxDD -13%, corr -0.03 | promising | session log |
+| SIM | 2026-11-29 | 180- and 90-day replays of v3/v4 (descriptive, not a trial) | perps | 0 | v3 +27.9% (180d, IS); last 90d -2.2% | descriptive | reports/sim_last180.json |
+| PT | 2026-11-27→29 | Live fake-money tracks v1/v3/v4/v5 | live | 0 | v1 one settled day; others unsettled | stopped by owner 2026-11-29 | paper/ |
+
+**Total configurations logged: 1,178** (excludes SIM and PT). Use as the conservative trial count for DSR (D-OPEN-7).
+
+Report errata (D-OPEN-3): no "pairs" test exists in this repo; the funding/carry test used Deribit, not Hyperliquid; the "-2% over 90 days" was a backtest replay, not a paper track.
+
+## New trials (append below, newest last)
+| id | date | family | universe / data | configs | best result | verdict | source |
+|---|---|---|---|---|---|---|---|
