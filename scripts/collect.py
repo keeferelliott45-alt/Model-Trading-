@@ -2,7 +2,7 @@
 import sys, time, traceback
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from store.db import connect, now
+from connectors.store.db import connect, now
 from connectors.collectors.snapshots import LIVE, DAILY
 
 def main():

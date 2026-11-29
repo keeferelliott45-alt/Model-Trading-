@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from store.db import archive_raw, now, put_event, put_point, put_snapshot
+from connectors.store.db import archive_raw, now, put_event, put_point, put_snapshot
 
 T = (10, 40)
 

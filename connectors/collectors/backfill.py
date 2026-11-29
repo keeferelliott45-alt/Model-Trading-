@@ -4,7 +4,7 @@ from __future__ import annotations
 from connectors.sources.funding_connector import fetch_funding
 from connectors.sources.macro import load_all
 from connectors.sources.price_connector import fetch_prices
-from store.db import put_series
+from connectors.store.db import put_series
 from research.features import ASSETS
 from research.replicate_coins import COINS
 

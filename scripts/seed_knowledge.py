@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd
-from store.db import connect, now, put_note
+from connectors.store.db import connect, now, put_note
 
 SOURCES = [
  ("FRED", "macro", "fred.stlouisfed.org/graph/fredgraph.csv?id=", "free", "NO custom User-Agent (hangs)", "full", "ok"),

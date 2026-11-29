@@ -7,7 +7,7 @@ warnings.filterwarnings("ignore")
 import lightgbm as lgb, numpy as np, pandas as pd
 from connectors.collectors import bars
 from research.hourly import build
-from store.db import connect, now
+from connectors.store.db import connect, now
 
 H = int(sys.argv[sys.argv.index("--h") + 1]) if "--h" in sys.argv else 24
 K = int(sys.argv[sys.argv.index("--k") + 1]) if "--k" in sys.argv else 3
