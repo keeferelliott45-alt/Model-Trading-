@@ -28,7 +28,7 @@ def test_purge_rule_random_horizons():
             for i in s.train_idx:
                 for g in s.test_groups:
                     first, last = ts[groups[g][0]], ts[groups[g][-1]]
-                    assert not (ts[i] <= last and ts[i] + h >= first)
+                    assert not (ts[i] <= last + h and ts[i] + h >= first)
                     assert not (last < ts[i] <= last + emb)
 
 
@@ -42,7 +42,7 @@ def test_purge_is_tight():
     first3 = groups[3][0]
     last3 = groups[3][-1]
     assert (first3 - 5) in s.train_idx and (first3 - 4) not in s.train_idx
-    assert (last3 + 3) in s.train_idx and (last3 + 2) not in s.train_idx
+    assert (last3 + 5) in s.train_idx and (last3 + 4) not in s.train_idx
 
 
 def test_default_embargo():
@@ -76,3 +76,13 @@ def test_paths():
             assert (g, si) not in used
             used.add((g, si))
     assert len(used) == 90
+
+
+def test_purge_after_test_span_without_embargo():
+    ts = _ts()
+    h = pd.Timedelta(days=6)
+    s = [x for x in cpcv_splits(ts, h, embargo=pd.Timedelta(0)) if x.test_groups == (2, 6)][0]
+    last = np.array_split(np.arange(len(ts)), 10)[2][-1]
+    for k in range(1, 7):
+        assert (last + k) not in s.train_idx
+    assert (last + 7) in s.train_idx

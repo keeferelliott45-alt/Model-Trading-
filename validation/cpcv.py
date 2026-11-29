@@ -31,8 +31,8 @@ def cpcv_splits(timestamps, label_horizon, n_groups=10, k_test=2, embargo=None):
         keep[test_idx] = False
         for g in combo:
             first, last = ts[groups[g][0]], ts[groups[g][-1]]
-            # purge: label window [t_i, t_i + h] intersects [first, last + h]
-            purge = (ts <= last) & (ts + label_horizon >= first)
+            # purge: label window [t_i, t_i + h] intersects the test labels' span [first, last + h] (D-023)
+            purge = (ts <= last + label_horizon) & (ts + label_horizon >= first)
             emb = (ts > last) & (ts <= last + embargo)
             keep &= ~(purge | emb)
         splits.append(Split(np.where(keep)[0], np.sort(test_idx), tuple(combo)))
