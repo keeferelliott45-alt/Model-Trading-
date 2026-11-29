@@ -16,7 +16,7 @@
 3. T2 harness.
 
 ## Blockers
-- None.
+- Tag `prereg-v1` exists locally on commit 70301aa but GitHub refused the tag push from this session (HTTP 403, session policy). Owner to create it: GitHub → Releases → new tag `prereg-v1` on commit 70301aa, or push it from a local clone.
 
 ## Parking lot
 - Open-interest history source (needs key: Coinalyze/CoinGlass) — D-OPEN-5.
