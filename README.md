@@ -4,7 +4,7 @@ Build spec: Phase 1-2 implemented (config-driven basket, fallback price connecto
 
 ```bash
 pip install -r requirements.txt
-python scripts/run_backtest.py   # writes reports/phase2_report.md + grid_results.csv
+python research/archive/run_backtest.py   # writes reports/phase2_report.md + grid_results.csv
 ```
 
 Edit `config/basket.yaml` to change tickers, lookbacks, horizons.
@@ -16,7 +16,7 @@ Edit `config/basket.yaml` to change tickers, lookbacks, horizons.
 Deribit funding-rate (BTC/ETH) added as a regressor and as a crowding filter: 144 tests, 6 raw-significant (~7 by chance), all continuation; **0 survive FDR/Bonferroni**. See `reports/phase3_report.md`. Whale-flow (paid/keyed APIs) not built — gate not justified by results.
 
 ## Research loop (hypothesis -> test -> new connector -> repeat)
-`research/` + `data_connectors/macro.py`: 59 free series (FRED rates/credit/liquidity/EPU, Caldara-Iacoviello GPR geopolitics, VIX/DXY/oil/copper/defense/semis, Fear&Greed, Deribit funding+DVOL, CoinMetrics exchange flows/MVRV/supply, stablecoin supply, CFTC managed-money COT). Every hypothesis tested is logged in `reports/ledger.csv` with global BH/Bonferroni correction.
+`research/` + `connectors/sources/macro.py`: 59 free series (FRED rates/credit/liquidity/EPU, Caldara-Iacoviello GPR geopolitics, VIX/DXY/oil/copper/defense/semis, Fear&Greed, Deribit funding+DVOL, CoinMetrics exchange flows/MVRV/supply, stablecoin supply, CFTC managed-money COT). Every hypothesis tested is logged in `reports/ledger.csv` with global BH/Bonferroni correction.
 - E1 crypto "after the move" event study (BTC/ETH x whale flow/MVRV/funding/sentiment/halving cycle): candidate = shock **continuation**.
 - E2 walk-forward LightGBM on 280 features, 10 assets: **no OOS skill** (IC ~0).
 - E3 replication of E1 on 19 other coins, BTC-neutral: 5d surges continue (+7.8% over 20d, p=0.0001, 17/19 coins). Survivorship-biased.
@@ -29,7 +29,7 @@ Live collectors capture what can never be backfilled: Deribit option book, Hyper
 Run: `python scripts/collect.py --backfill && python scripts/seed_knowledge.py` (then hourly `python scripts/collect.py`).
 
 ## Hourly pooled model (E7) - Kaggle/G-Research pattern
-`collectors/bars.py` (45 Bitget perps, 2.5y hourly) + `research/hourly.py` (27 continuous crypto perps, 38 features, market-neutral target, purged walk-forward, noise augmentation).
+`connectors/collectors/bars.py` (45 Bitget perps, 2.5y hourly) + `xsection/hourly.py` (27 continuous crypto perps, 38 features, market-neutral target, purged walk-forward, noise augmentation).
 OOS IC 0.024 at 6h (t=4.0, n=1772) and 0.035 at 24h (t=3.3): first statistically real predictability found. Naive top/bottom-5 at 24bps full-turnover cost nets ~0. With turnover control/conviction filter: 6h k=3 maker cost Sharpe 0.3 (first half OOS) -> 2.2 (second half); 24h conviction-filtered at 6bps taker 0.4 -> 1.15. Config chosen from 72 tries; treat as hypothesis until forward-tested. Results: `reports/hourly_portfolio_grid.csv`.
 
 ## Scope-restricted results (BTC, ETH + target basket only)
@@ -44,7 +44,7 @@ Conclusion: with free data, no tradable predictor found on the target universe. 
 ## E13/E14: research-driven blend + turnover-aware portfolio
 E13 (`reports/e13_blend.csv`): LightGBM + Ridge + 5 fixed-sign literature factors (momentum, short-term reversal, trend, low-vol, illiquidity). Equal-weight blend has the highest IC (0.055, t=4.3) but top/bottom-5 daily turnover (~1.9) eats it.
 E14 (`reports/e14_portfolio.csv`, 108 configs): hysteresis (hold names until they leave top/bottom 9) is best for every signal. Most robust: factor-only blend + hysteresis + 25% partial rebalance -> Sharpe 1.58 (H1 1.82 / H2 1.30), +21 bps/day net of 6bps/turnover, turnover 0.39/day, maxDD -19%. No ML fitting in that signal.
-Paper trading: spec v2 (`paper/SPEC.md`, `scripts/paper_trade_v2.py`, ledger `paper/v2_daily.csv`) is primary; v1 LightGBM (`paper/daily.csv`) runs as shadow.
+Paper trading: spec v2 (`paper/SPEC.md`, `paper/paper_trade_v2.py`, ledger `paper/v2_daily.csv`) is primary; v1 LightGBM (`paper/daily.csv`) runs as shadow.
 
 ## Validation of the factor strategy (v2 -> v3 -> v4)
 - Point-in-time top-30 universe, crypto only (Bitget isRwa filter): hourly 2025-26 Sharpe 1.93 (halves 1.89/1.97).

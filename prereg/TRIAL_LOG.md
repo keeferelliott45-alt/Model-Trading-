@@ -45,3 +45,5 @@ Report errata (D-OPEN-3): no "pairs" test exists in this repo; the funding/carry
 |---|---|---|---|---|---|---|---|
 
 _T0.2 verification 2026-11-29: all experiment commits 33429e0..4387004 map to rows above; the funding-feature option (48b2db8) was never run, so it is not a trial. Total stays 1,178._
+
+_Path note 2026-11-29 (D-015, T1.2): sources cited above moved. data_connectors/ → connectors/sources/; collectors/ → connectors/collectors/; store/ → connectors/store/; backtest/grid.py, signals/regime.py, scripts/run_backtest.py, scripts/run_phase3.py → research/archive/; research/tsmom.py → trend/; research/{portfolio_core,v2_backtest,v2_daily_backtest,v4_daily,factor_diag,portfolio}.py → factors/; research/{hourly,blend,review_e11,btc_eth_from_pool}.py → xsection/; scripts/{paper_trade,paper_trade_v2,paper_trade_v3,paper_tsmom,live_signals}.py → paper/. reports/ files did not move._
