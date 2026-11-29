@@ -63,6 +63,7 @@ Every layer emits the same schema so `stack/` can plug it in unchanged:
 - Tell the owner before any long or costly run.
 
 ## How to work with the owner
+- Cadence (D-017): run a whole PLAN.md stage end to end; move to the next task only when the current acceptance test passes. Stop only for: irreversible/costly actions (real money, public posts, deleting data; pushing is fine), an acceptance failure that can't be fixed within the task, or a change to PLAN.md (scope, kill criteria, basket, cost model). PLAN.md gates remain stops. Fix in-task bugs inline and log them as decisions. One summary per batch, no per-task commentary.
 - Before building each layer, explain in plain terms which model/method and why, then wait for OK.
 - Flag the moment building starts and which model runs it.
 - Results as numbers + a one-line verdict. No extra commentary.
