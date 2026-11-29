@@ -18,6 +18,8 @@
 - **D-013 (2026-11-29)** Amends D-009: every post that mentions an asset the owner holds carries a short holding tag; "research only" stays occasional.
 - **D-014 (2026-11-29)** Prereg rev 3 (owner): DSR trial count = 1,178 + 21 registered configs = 1,199, plus every later trial, never reduced (supersedes the N in D-012); Layer A passes only if the p_t-scaled risk-on basket beats the same basket unscaled on the per-layer rules after costs; holding tag shows direction, "[position: long BTC]" / "[position: short BTC]"; short borrow CRWV 3%/yr, other non-Hyperliquid assets 0.5%/yr. Layer A locked risk-on basket = 9 names at equal risk: BTC, ETH, CRWV, MU, AMD, AVGO, CEG, DLR, FCX (GLD, SLV excluded). Pre-registration signed by the owner 2026-11-29 and tagged `prereg-v1`.
 
+- **D-015 (2026-11-29)** `data/` stays the local datastore (no rename, gitignored as before). Connector code moves to a new `connectors/` package: `data_connectors/` → `connectors/sources/`, `collectors/` → `connectors/collectors/`, `store/` → `connectors/store/`. Supersedes D-008 item 4 / D-OPEN-4.
+
 ## Open — need owner decision (proposed default in bold)
 _D-OPEN-1 … D-OPEN-8 resolved by D-008 and D-009 above; kept below for history._
 - **D-OPEN-1 Holdout.** Report wants the last 9–12 months untouched, but every month through Nov 2026 has already been examined in ~1,180 logged trials. Options: (a) **treat the 90-day forward paper track as the only true holdout and say so publicly**; (b) declare Dec 2025–Nov 2026 the holdout anyway (contaminated). Recommend (a).

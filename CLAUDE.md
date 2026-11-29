@@ -27,7 +27,8 @@ Subagents: the orchestrator writes `briefs/<task#>-<agent>.md` from `briefs/TEMP
 | `factors/` | Layer D: 5-factor blend (momentum, reversal, trend, low-vol, illiquidity) |
 | `stack/` | Layer E: stacking on purged OOS predictions, sizing, no-trade bands |
 | `validation/` | Shared harness: CPCV, DSR, PBO, SPA, block bootstrap, stress tests. Every experiment goes through it. |
-| `data/` | Connectors only (code). Downloaded datasets live in `datastore/` (gitignored). |
+| `connectors/` | Data connectors, collectors and the local store code (D-015) |
+| `data/` | Local datastore only: downloaded datasets, info.db, raw archives (gitignored, never committed) |
 | `bot/` | X bot: posting, sentiment reader, templates, budget guard |
 | `paper/` | Fake-money paper tracks and ledgers |
 | `business/` | BUSINESS_PLAN.md and supporting analysis |

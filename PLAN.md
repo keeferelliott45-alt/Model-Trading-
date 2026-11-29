@@ -15,7 +15,7 @@ Gate = stop and get owner OK before continuing.
 ## Phase 1 — Restructure (no behaviour change)
 | # | Task | Inputs | Outputs | Acceptance test | M |
 |---|---|---|---|---|---|
-| T1.1 | Split code from data: rename local `data/` → `datastore/` (gitignored); move `data_connectors/`, `collectors/`, `store/` into `data/` | repo | data/ package, datastore/ | Imports updated; `python -c "import data"` works; collectors run once against datastore/ | H |
+| T1.1 | Move connector code into `connectors/` (D-015): `data_connectors/` → `connectors/sources/`, `collectors/` → `connectors/collectors/`, `store/` → `connectors/store/`; `data/` stays the datastore | repo | connectors/ package | All imports updated and importable; data paths resolve to the same `data/` and `cache/` locations; one collector run writes to `data/`; `.gitignore` still excludes `data/info.db` and `data/raw/`; `git status` shows no data files staged before commit | H |
 | T1.2 | Move existing logic into layer homes, one commit per move: factor blend → `factors/`, TSMOM → `trend/`, hourly pooled model → `xsection/`, paper runners → `paper/`; legacy experiments → `research/archive/` | repo | moved files | Each move reproduces its committed report numbers to 3 decimals | H |
 | T1.3 | Shared signal schema + adapters | CLAUDE.md schema | `stack/schema.py`, one adapter per existing layer | Each layer emits `timestamp, asset, signal, confidence`; schema test passes | S |
 | T1.4 | Test scaffold | — | `tests/` with pytest smoke tests per package | `pytest -q` green | H |
