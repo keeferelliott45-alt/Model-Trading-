@@ -3,7 +3,7 @@ import sys, json, warnings
 sys.path.insert(0, ".")
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
-from research.v2_backtest import backtest
+from factors.v2_backtest import backtest
 
 DAYS, START_USD, VOL_TGT = 180, 10_000.0, 0.20
 

@@ -12,7 +12,7 @@ warnings.filterwarnings("ignore")
 import numpy as np
 import pandas as pd
 
-from research.portfolio_core import hysteresis_target
+from factors.portfolio_core import hysteresis_target
 
 ROOT = Path(__file__).resolve().parents[1]
 COST, LAM = 0.0010, 0.25

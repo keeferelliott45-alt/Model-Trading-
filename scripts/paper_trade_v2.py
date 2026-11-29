@@ -7,7 +7,7 @@ warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from connectors.collectors import bars
 import research.hourly as H
-from research.portfolio_core import factor_score, hysteresis_target
+from factors.portfolio_core import factor_score, hysteresis_target
 
 LEDGER = ROOT / "paper" / "v2_daily.csv"
 COST, LAM, DELAY, HZ = 0.0006, 0.25, 1, 24

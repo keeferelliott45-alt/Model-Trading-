@@ -4,8 +4,8 @@ import sys, warnings
 sys.path.insert(0, ".")
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
-import research.v2_daily_backtest as B
-from research.portfolio_core import hysteresis_target
+import factors.v2_daily_backtest as B
+from factors.portfolio_core import hysteresis_target
 
 P, V, M = B.load()
 lc = np.log(P); r = {d: lc - lc.shift(d) for d in (1, 2, 4, 7)}; r1 = lc.diff(); lv = np.log1p(V)

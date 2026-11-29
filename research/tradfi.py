@@ -4,7 +4,7 @@ import sys, time, warnings
 sys.path.insert(0, ".")
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, yfinance as yf
-from research.portfolio_core import hysteresis_target
+from factors.portfolio_core import hysteresis_target
 
 TICKERS = ["MU", "AMD", "AVGO", "CEG", "FCX", "GLD", "SLV", "DLR", "CRWV", "NVDA", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "TSLA", "NFLX", "ORCL",
            "INTC", "QCOM", "TXN", "ADBE", "CRM", "JPM", "BAC", "GS", "XOM", "CVX", "COP", "UNH", "JNJ", "PFE", "LLY", "MRK", "KO", "PEP", "WMT",

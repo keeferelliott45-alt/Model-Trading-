@@ -14,7 +14,7 @@ warnings.filterwarnings("ignore")
 import numpy as np
 import pandas as pd
 
-from research.portfolio_core import hysteresis_target
+from factors.portfolio_core import hysteresis_target
 
 ROOT = Path(__file__).resolve().parents[1]
 HZ, DELAY, COST, LAM = 24, 1, 0.0006, 0.25

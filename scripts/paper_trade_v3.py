@@ -6,8 +6,8 @@ sys.path.insert(0, str(ROOT))
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, requests
 from connectors.collectors import bars
-from research.v2_backtest import load, factors, pit_universe, backtest
-from research.portfolio_core import hysteresis_target
+from factors.v2_backtest import load, factors, pit_universe, backtest
+from factors.portfolio_core import hysteresis_target
 
 FACTORS = sys.argv[sys.argv.index("--factors") + 1].split(",") if "--factors" in sys.argv else None  # None = all 5 (spec v3)
 LEDGER = ROOT / "paper" / (sys.argv[sys.argv.index("--ledger") + 1] if "--ledger" in sys.argv else "v3_daily.csv")
