@@ -1,4 +1,4 @@
-"""FAKE-money paper track v5: cross-asset trend following on 20 ETFs (textbook TSMOM, see research/tsmom.py).
+"""FAKE-money paper track v5: cross-asset trend following on 20 ETFs (textbook TSMOM, see trend/tsmom.py).
 Weights are set at each month end and held; each run marks the fake $10,000 book to market with daily closes."""
 import sys, json, warnings
 from pathlib import Path
@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
-from research.tsmom import run, ETFS
+from trend.tsmom import run, ETFS
 
 LEDGER = ROOT / "paper" / "v5_tsmom_daily.csv"
 START = "2026-11-28"
