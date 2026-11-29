@@ -10,13 +10,13 @@ import yaml
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from backtest.grid import _forward_returns, _non_overlapping  # noqa: E402
+from research.archive.grid import _forward_returns, _non_overlapping  # noqa: E402
 from connectors.sources.funding_connector import fetch_funding  # noqa: E402
 from connectors.sources.price_connector import fetch_prices  # noqa: E402
-from signals.regime import build_returns, regime_score, rolling_regression_residuals  # noqa: E402
+from research.archive.regime import build_returns, regime_score, rolling_regression_residuals  # noqa: E402
 
 cfg = yaml.safe_load((ROOT / "config" / "basket.yaml").read_text())
 tickers = cfg["risk_on"] + cfg["risk_off"]
