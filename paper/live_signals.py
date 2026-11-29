@@ -1,5 +1,5 @@
 """Paper-trading loop: refresh bars -> train pooled hourly model on all settled data -> log top/bottom-k signals -> settle past ones.
-Usage: python scripts/live_signals.py [--h 24] [--k 3] [--no-refresh]"""
+Usage: python paper/live_signals.py [--h 24] [--k 3] [--no-refresh]"""
 import sys, warnings, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
