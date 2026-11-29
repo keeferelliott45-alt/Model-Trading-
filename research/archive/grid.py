@@ -8,7 +8,7 @@ import pandas as pd
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
-from signals.regime import flag_overreactions, rolling_regression_residuals
+from research.archive.regime import flag_overreactions, rolling_regression_residuals
 
 logger = logging.getLogger("grid")
 

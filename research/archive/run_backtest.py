@@ -1,4 +1,4 @@
-"""Phase 2: multi-horizon FDR-corrected backtest. Usage: python scripts/run_backtest.py"""
+"""Phase 2: multi-horizon FDR-corrected backtest. Usage: python research/archive/run_backtest.py"""
 from __future__ import annotations
 
 import json
@@ -9,12 +9,12 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from backtest.grid import run_grid, summarize  # noqa: E402
+from research.archive.grid import run_grid, summarize  # noqa: E402
 from connectors.sources.price_connector import PriceFetchError, fetch_prices  # noqa: E402
-from signals.regime import build_returns, regime_score  # noqa: E402
+from research.archive.regime import build_returns, regime_score  # noqa: E402
 
 
 def main() -> None:
