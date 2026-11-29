@@ -35,6 +35,8 @@
 
 - **D-023 (2026-11-29)** Two in-task fixes to the T2 brief (orchestrator's spec errors, fixed inline per D-017): (1) CPCV purge must drop every training sample whose label window [t_i, t_i + h] overlaps the test labels' span [first, last + h], i.e. t_i <= last + h (the brief said t_i <= last; the embargo masked it for current horizons); (2) a single PBO draw on pure noise is widely dispersed (seeds 0-9 gave 0.23-0.94, mean 0.47), so the T2.8 noise criterion "PBO ≈ 0.5" is tested as the mean over 20 seeds in [0.40, 0.60], and the planted-edge PBO as the mean over 20 seeds < 0.10. The single-seed values are still reported. No prereg or PLAN.md threshold changes.
 
+- **D-024 (2026-11-29)** Every bot post carries a rendered image generated automatically, never by hand. Approach: one reusable HTML page template (HTML + pinned chart library) rendered headlessly to PNG (headless-browser screenshot) fresh for each post. New task T5.7a builds the page; T5.7 builds the daily post, weekly scorecard and monthly failure-thread images on that same page (not one-off images). Renders work offline and are reproducible from the committed data.
+
 ## Open — need owner decision (proposed default in bold)
 _D-OPEN-1 … D-OPEN-8 resolved by D-008 and D-009 above; kept below for history._
 - **D-OPEN-1 Holdout.** Report wants the last 9–12 months untouched, but every month through Nov 2026 has already been examined in ~1,180 logged trials. Options: (a) **treat the 90-day forward paper track as the only true holdout and say so publicly**; (b) declare Dec 2025–Nov 2026 the holdout anyway (contaminated). Recommend (a).
