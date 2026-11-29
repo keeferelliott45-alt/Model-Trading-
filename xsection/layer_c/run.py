@@ -225,6 +225,8 @@ def run_horizon(h: int, splits_rng=(0, N_SPLITS_FULL - 1), seeds=SEEDS_FULL, smo
         allcfg.append(x.add_prefix(f.parent.name + "_"))
     M = pd.concat(allcfg, axis=1, join="inner").dropna()
     p = pbo_fn(M) if M.shape[1] >= 2 and len(M) >= 32 else {"pbo": float("nan"), "n_combinations": 0}
+    # D-031: a split whose book never trades (band blocks everything) has Sharpe 0 (not positive); prereg rules use all 45 splits
+    S[["sharpe", "sharpe_costx2", "sharpe_delay1"]] = S[["sharpe", "sharpe_costx2", "sharpe_delay1"]].fillna(0.0)
     med = S.groupby("config").sharpe.median()
     share = S.groupby("config").sharpe.apply(lambda s: float((s.dropna() > 0).mean()))
     med2 = S.groupby("config").sharpe_costx2.median()

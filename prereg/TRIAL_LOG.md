@@ -43,7 +43,10 @@ Report errata (D-OPEN-3): no "pairs" test exists in this repo; the funding/carry
 ## New trials (append below, newest last)
 | id | date | family | universe / data | configs | best result | verdict | source |
 |---|---|---|---|---|---|---|---|
+| C-h24 | 2026-11-29 | Layer C alt-pool cross-section, h=24h, LGBM/CatBoost/MLP/blend | PIT top-30 Bitget crypto perps hourly | 4 | 0.40 median split Sharpe (mlp) | 0/4 configs pass rules 1-5 (PBO 0.19) | reports/layerC_h24.md |
 
 _T0.2 verification 2026-11-29: all experiment commits 33429e0..4387004 map to rows above; the funding-feature option (48b2db8) was never run, so it is not a trial. Total stays 1,178._
 
 _Path note 2026-11-29 (D-015, T1.2): sources cited above moved. data_connectors/ → connectors/sources/; collectors/ → connectors/collectors/; store/ → connectors/store/; backtest/grid.py, signals/regime.py, scripts/run_backtest.py, scripts/run_phase3.py → research/archive/; research/tsmom.py → trend/; research/{portfolio_core,v2_backtest,v2_daily_backtest,v4_daily,factor_diag,portfolio}.py → factors/; research/{hourly,blend,review_e11,btc_eth_from_pool}.py → xsection/; scripts/{paper_trade,paper_trade_v2,paper_trade_v3,paper_tsmom,live_signals}.py → paper/. reports/ files did not move._
+
+_Note 2026-11-29 (D-031): the C-h24 row above was written before flat (no-trade) splits were counted as Sharpe 0. Corrected per-config results over all 45 splits: mlp median 0.158, 25/45 positive; blend 0.053, 23/45; lgbm 0.000, 21/45; catboost -0.057, 19/45. Verdict unchanged: 0/4 pass rules 1-5. No new configurations (trial count unchanged)._
