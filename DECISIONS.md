@@ -20,6 +20,8 @@
 
 - **D-015 (2026-11-29)** `data/` stays the local datastore (no rename, gitignored as before). Connector code moves to a new `connectors/` package: `data_connectors/` → `connectors/sources/`, `collectors/` → `connectors/collectors/`, `store/` → `connectors/store/`. Supersedes D-008 item 4 / D-OPEN-4.
 
+- **D-016 (2026-11-29)** Data drift discovered during T1.2 planning: `data/bars/` grew from 45 to 153 symbols after E7/E13/E14 ran (the hourly pool is built from whatever files are present), and Phase 2/3 re-pull prices from Yahoo whenever the 20-hour cache expires. Committed reports therefore cannot be reproduced exactly by any code. **Standing method for every move/refactor task:** (a) PASS/FAIL = old code vs new code run on one frozen, timestamped snapshot of `data/` and `cache/` (network blocked, external downloads replayed from the snapshot), every listed metric equal to 3 decimals; (b) new code vs committed report files reported as numbers only, each mismatch labelled data drift, not pass/fail. The original 45-coin hourly pool is not reconstructed.
+
 ## Open — need owner decision (proposed default in bold)
 _D-OPEN-1 … D-OPEN-8 resolved by D-008 and D-009 above; kept below for history._
 - **D-OPEN-1 Holdout.** Report wants the last 9–12 months untouched, but every month through Nov 2026 has already been examined in ~1,180 logged trials. Options: (a) **treat the 90-day forward paper track as the only true holdout and say so publicly**; (b) declare Dec 2025–Nov 2026 the holdout anyway (contaminated). Recommend (a).
