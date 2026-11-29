@@ -8,7 +8,7 @@ warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from scipy import stats
 from sklearn.linear_model import Ridge
-import research.hourly as H
+import xsection.hourly as H
 
 HZ, DELAY, K, COST = 24, 1, 5, 0.0006
 

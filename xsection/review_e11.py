@@ -4,7 +4,7 @@ sys.path.insert(0, ".")
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from scipy import stats
-import research.hourly as H
+import xsection.hourly as H
 
 BASKET = ["BTC","ETH","MU","XAU","XAG","COPPER","NVDA","QQQ","COIN","MSTR","CL","SPY","CRWV","AMD","AVGO","CEG","FCX"]
 rows = []

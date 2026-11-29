@@ -6,7 +6,7 @@ sys.path.insert(0, str(ROOT))
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from connectors.collectors import bars
-import research.hourly as H
+import xsection.hourly as H
 
 H_, DELAY, K, COST = 24, 1, 5, 0.0006
 POS, DAILY = ROOT / "paper" / "positions.csv", ROOT / "paper" / "daily.csv"

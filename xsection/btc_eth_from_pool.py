@@ -4,7 +4,7 @@ sys.path.insert(0, ".")
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from scipy import stats
-import research.hourly as H
+import xsection.hourly as H
 
 h, delay = 24, 1
 P = H.build(h, delay=delay, target="demean")

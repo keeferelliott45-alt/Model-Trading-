@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 warnings.filterwarnings("ignore")
 import lightgbm as lgb, numpy as np, pandas as pd
 from connectors.collectors import bars
-from research.hourly import build
+from xsection.hourly import build
 from connectors.store.db import connect, now
 
 H = int(sys.argv[sys.argv.index("--h") + 1]) if "--h" in sys.argv else 24
