@@ -9,3 +9,5 @@ lightgbm
 scikit-learn
 xlrd
 pyarrow
+catboost
+torch
