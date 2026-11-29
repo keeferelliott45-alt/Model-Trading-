@@ -38,7 +38,9 @@ Every layer emits the same schema so `stack/` can plug it in unchanged:
 `timestamp` (UTC, decision time) · `asset` · `signal` (float, sign = direction, scale defined per layer) · `confidence` (0–1)
 
 ## Conventions
-- Costs: 9.5 bps per fill (19 bps round trip) plus funding paid/received, unless DECISIONS.md says otherwise.
+- Costs (D-012): Hyperliquid perps 9.5 bps per fill + realized funding + square-root slippage (Y·σ_daily·sqrt(Q/ADV), Y=1); non-Hyperliquid assets 5 bps per fill + slippage + 0.5%/yr short borrow. Stress = costs ×2.
+- The paper track detects breakage only; never claim an edge from it (D-012).
+- Posts mentioning an asset the owner holds carry a holding tag (D-013).
 - Every signal is decided at bar close t and filled at the close of t+1 (1-bar delay) at minimum.
 - Bars are timestamped by open time; only fully closed bars are used.
 - No result is reported without its trial being appended to `prereg/TRIAL_LOG.md`.
