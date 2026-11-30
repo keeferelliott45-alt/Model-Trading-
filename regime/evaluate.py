@@ -17,7 +17,8 @@ from validation.cpcv import cpcv_splits
 from validation.stress import run_book
 
 # trading-day horizons -> calendar-day purge widths on a Mon-Fri index (covers weekends): 1 td -> 3 d, 20 td -> 28 d
-HORIZON = {"hmm2": pd.Timedelta(days=3), "hmm3": pd.Timedelta(days=3), "logit": pd.Timedelta(days=28)}
+HORIZON = {"hmm2": pd.Timedelta(days=3), "hmm3": pd.Timedelta(days=3), "logit": pd.Timedelta(days=28),
+           "logit_prereg": pd.Timedelta(days=28)}
 
 
 def inverse_vol_basket(C: pd.DataFrame, win: int = 60) -> pd.DataFrame:
@@ -39,6 +40,15 @@ def basket_labels(C: pd.DataFrame, Wb: pd.DataFrame):
     return next_ret, label
 
 
+def prereg_label(Cfull: pd.DataFrame) -> pd.Series:
+    """D-035: prereg §2 label = equal-weight 11-asset basket, each asset from when it exists, compounded over t+1..t+20, > 0."""
+    r = Cfull[L.BASKET11].pct_change()
+    b = r.mean(axis=1, skipna=True).where(r.notna().any(axis=1))  # equal weight over assets with a return that day
+    lg = np.log1p(b)
+    fwd20 = np.expm1(lg[::-1].rolling(20).sum()[::-1].shift(-1))
+    return (fwd20 > 0).astype(float).where(fwd20.notna())
+
+
 def prepare():
     Cfull, Vfull = L.basket_panel(L.BASKET11)
     names = L.BASKET9
@@ -55,7 +65,8 @@ def prepare():
     R1, R2 = L.period_returns(C, 1), L.period_returns(C, 2)
     bench = {"btc": L.period_returns(Cfull[["BTC"]], 1)["BTC"].reindex(sample),
              "gld": L.period_returns(Cfull[["GLD"]], 1)["GLD"].reindex(sample)}
-    return dict(C=C, Cfull=Cfull, Wb=Wb, next_ret=next_ret, label=label, X=X, sample=sample, cm=cm, sigma=sigma, adv=adv,
+    label_prereg = prereg_label(Cfull)
+    return dict(label_prereg=label_prereg, C=C, Cfull=Cfull, Wb=Wb, next_ret=next_ret, label=label, X=X, sample=sample, cm=cm, sigma=sigma, adv=adv,
                 f1=f1, f2=f2, R1=R1, R2=R2, bench=bench, names=names)
 
 
@@ -81,7 +92,7 @@ def run_config(P: dict, cfg: str, unscaled: dict, seed: int = 0):
     pos = P["C"].index.get_indexer(s)
     X = P["X"].loc[s].to_numpy(float)
     nr = P["next_ret"].reindex(s).to_numpy(float)
-    lab = P["label"].reindex(s).to_numpy(float)
+    lab = P["label_prereg" if cfg == "logit_prereg" else "label"].reindex(s).to_numpy(float)
     Wb = P["Wb"].reindex(s)
     splits = cpcv_splits(s, label_horizon=HORIZON[cfg])
     rows, psum, pcnt = [], np.zeros(len(s)), np.zeros(len(s))

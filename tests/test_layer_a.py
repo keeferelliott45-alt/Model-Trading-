@@ -72,3 +72,22 @@ def test_adapter_schema():
     assert list(df.columns) == ["timestamp", "asset", "signal", "confidence"]
     assert (df.asset == "RISK_ON").all() and str(df.timestamp.dt.tz) == "UTC"
     assert np.allclose(df.signal, p.to_numpy() - 0.5) and np.allclose(df.confidence, np.abs(p.to_numpy() - 0.5) * 2)
+
+
+def test_prereg_label_is_equal_weight_over_all_11_assets():
+    from connectors import layerab as L
+    from regime import evaluate as E
+    idx = pd.bdate_range("2024-01-01", periods=60)
+    rng = np.random.default_rng(0)
+    r = pd.DataFrame(rng.normal(0, 0.01, (60, 11)), index=idx, columns=L.BASKET11)
+    r.loc[idx[:30], "CRWV"] = np.nan  # asset not yet listed: excluded until it exists
+    C = (1 + r.fillna(0)).cumprod()
+    C.loc[idx[:30], "CRWV"] = np.nan
+    lab = E.prereg_label(C)
+    rr = C.pct_change()
+    eq = rr.mean(axis=1)  # equal weight over the 11 (available) assets, incl. GLD and SLV
+    t = 35
+    fwd = (1 + eq.iloc[t + 1:t + 21]).prod() - 1
+    assert lab.iloc[t] == float(fwd > 0)
+    assert lab.iloc[-20:].isna().all()
+    assert "GLD" in L.BASKET11 and "SLV" in L.BASKET11 and len(L.BASKET11) == 11

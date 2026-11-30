@@ -13,7 +13,7 @@ from scipy.special import logsumexp
 from scipy.stats import multivariate_normal
 from sklearn.linear_model import LogisticRegression
 
-CONFIGS = {"hmm2": 2, "hmm3": 3, "logit": None}
+CONFIGS = {"hmm2": 2, "hmm3": 3, "logit": None, "logit_prereg": None}
 
 
 def standardizer(X: np.ndarray, train_idx: np.ndarray):
@@ -88,6 +88,6 @@ def fit_logit_p(X: np.ndarray, label: np.ndarray, train_idx: np.ndarray) -> np.n
 
 
 def fit_p(config: str, X, next_ret, label, train_idx, seed: int = 0) -> np.ndarray:
-    if config == "logit":
+    if config in ("logit", "logit_prereg"):
         return fit_logit_p(X, label, train_idx)
     return fit_hmm_p(X, next_ret, train_idx, CONFIGS[config], seed)

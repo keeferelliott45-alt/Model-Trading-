@@ -23,7 +23,7 @@ from validation.report_card import to_markdown  # noqa: E402
 from validation.spa import benchmark_60_40, spa_test  # noqa: E402
 
 TRIAL_LOG = ROOT / "prereg" / "TRIAL_LOG.md"
-CFGS = ["hmm2", "hmm3", "logit"]
+CFGS = ["hmm2", "hmm3", "logit", "logit_prereg"]
 
 
 def append_trial(best: str, verdict: str, start: str, log=TRIAL_LOG) -> bool:
@@ -40,6 +40,25 @@ def append_trial(best: str, verdict: str, start: str, log=TRIAL_LOG) -> bool:
             break
     row = (f"| A | {dt.date.today().isoformat()} | Layer A regime p_t (HMM-2, HMM-3, logistic), scaled vs unscaled 9-name basket | "
            f"daily {start}.. | 3 | {best} | {verdict} | reports/layerA.md |\n")
+    lines.insert(last + 1, row)
+    Path(log).write_text("".join(lines))
+    return True
+
+
+def append_trial_fix(best: str, verdict: str, log=TRIAL_LOG) -> bool:
+    """Append ONE row (id A-fix, D-035) to '## New trials'; idempotent."""
+    lines = Path(log).read_text().splitlines(keepends=True)
+    if any(l.startswith("| A-fix |") for l in lines):
+        return False
+    s0 = next(i for i, l in enumerate(lines) if l.strip().lower().startswith("## new trials"))
+    last = s0
+    for i in range(s0 + 1, len(lines)):
+        if lines[i].startswith("|"):
+            last = i
+        elif lines[i].strip() and last > s0:
+            break
+    row = (f"| A-fix | {dt.date.today().isoformat()} | Layer A logistic with prereg label (equal-weight 11-asset basket fwd 20d > 0), D-035 | "
+           f"daily 2021-05.. | 1 | {best} | {verdict} | reports/layerA.md |\n")
     lines.insert(last + 1, row)
     Path(log).write_text("".join(lines))
     return True
@@ -73,17 +92,20 @@ def main():
         rules_all[c] = {"rule1": bool(med[c] > 0), "rule2": bool(share[c] >= 0.6), "rule3": bool(p["pbo"] <= 0.4),
                         "rule4": bool(med2[c] > 0), "rule5": bool(med3[c] > 0)}
         n_pass += all(rules_all[c].values())
-    verdict = f"{n_pass}/3 configs pass rules 1-5 (PBO {p['pbo']:.2f})"
+    n_orig = sum(all(rules_all[c].values()) for c in CFGS[:3])
+    verdict = f"{n_orig}/3 configs pass rules 1-5 (PBO {p['pbo']:.2f})"
     added = append_trial(f"median split Sharpe of scaled-minus-unscaled: {best}", verdict, str(s[0].date())[:7])
+    added_fix = append_trial_fix(f"logit_prereg median split Sharpe {med['logit_prereg']:.2f}",
+                                 f"{'pass' if all(rules_all['logit_prereg'].values()) else 'fails'} rules 1-5 (PBO {p['pbo']:.2f}, 4 configs)")
     N = trial_count()
-    print(f"trial log row added={added}; trial_count {N0} -> {N}", flush=True)
+    print(f"A-fix row added={added_fix}; trial log row added={added}; trial_count {N0} -> {N}", flush=True)
     btc, gld = P["bench"]["btc"], P["bench"]["gld"].fillna(0.0)
     b6040 = benchmark_60_40(btc, gld)
     md = ["# Layer A report (regime p_t)", "",
           f"Scaled (basket x p_t) vs unscaled (basket x 1) 9-name inverse-vol basket, daily, sample {s[0].date()}..{s[-1].date()} "
           f"({len(s)} business days), 45 CPCV splits per config (one model per split, D-026), annualisation 252, trial count N = {N}. "
           f"Prereg §4 rules are applied to the daily scaled-minus-unscaled net difference. Date {dt.date.today().isoformat()}.", "",
-          f"PBO across the 3 configs (CSCV on the pooled-OOS difference series): {p['pbo']:.3f} ({p['n_combinations']} combos).", ""]
+          f"PBO across the 4 configs (hmm2, hmm3, logit, logit_prereg) (CSCV on the pooled-OOS difference series): {p['pbo']:.3f} ({p['n_combinations']} combos).", ""]
     summary = []
     for c in CFGS:
         net = diffs[c]["base"].dropna()
@@ -103,7 +125,7 @@ def main():
     md += ["Notes: each config's pooled p_t is the average of the p_t of the 9 splits in which a row is a test row; it feeds only the "
            "full-history difference series used for DSR, SPA, bootstrap and PBO (split Sharpes use per-split books). "
            "Purge widths: HMM 1 trading day (3 calendar days), logistic 20 trading days (28 calendar days). "
-           "Label for the logistic: compounded 20-day forward return of the 9-name equal-risk basket (D-034) > 0; prereg §2 wording says equal-weight 11-asset basket.",
+           "Label for the logistic: compounded 20-day forward return of the 9-name equal-risk basket (D-034) > 0; prereg §2 wording says equal-weight 11-asset basket (D-035: that is the separate config logit_prereg; hmm2/hmm3/logit stay as run on the record, their rule 3 is now judged on the 4-config PBO).",
            "", f"Wall time: {time.time() - t0:.0f}s", ""]
     (ROOT / "reports").mkdir(exist_ok=True)
     (ROOT / "reports" / "layerA.md").write_text("\n".join(md))

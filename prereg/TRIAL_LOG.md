@@ -49,6 +49,7 @@ Report errata (D-OPEN-3): no "pairs" test exists in this repo; the funding/carry
 | C-h6 | 2026-11-30 | Layer C alt-pool cross-section, h=6h, LGBM/CatBoost/MLP/blend | PIT top-30 Bitget crypto perps hourly | 4 | 0.00 median split Sharpe (blend) | 0/4 configs pass rules 1-5 (PBO 0.52) | reports/layerC_h6.md |
 | A | 2026-11-30 | Layer A regime p_t (HMM-2, HMM-3, logistic), scaled vs unscaled 9-name basket | daily 2021-05.. | 3 | median split Sharpe of scaled-minus-unscaled: hmm2 -0.80; hmm3 -0.87; logit -0.83 | 0/3 configs pass rules 1-5 (PBO 0.47) | reports/layerA.md |
 | B | 2026-11-30 | Layer B trend 1/3/6/12m, equal vol, weekly + 25% hysteresis; 20-ETF benchmark | 11-asset basket daily; 20 ETFs | 2 | median split Sharpe basket11 0.71; etf20 0.33 | 0/2 configs pass rules 1-5 (PBO 0.50) | reports/layerB.md |
+| A-fix | 2026-11-30 | Layer A logistic with prereg label (equal-weight 11-asset basket fwd 20d > 0), D-035 | daily 2021-05.. | 1 | logit_prereg median split Sharpe -0.88 | fails rules 1-5 (PBO 0.42, 4 configs) | reports/layerA.md |
 
 _T0.2 verification 2026-11-29: all experiment commits 33429e0..4387004 map to rows above; the funding-feature option (48b2db8) was never run, so it is not a trial. Total stays 1,178._
 
