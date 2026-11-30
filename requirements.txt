@@ -11,3 +11,4 @@ xlrd
 pyarrow
 catboost
 torch
+hmmlearn
