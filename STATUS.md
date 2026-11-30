@@ -11,6 +11,7 @@
 - T1.1 (D-015): connector code moved to connectors/ (sources, collectors, store) in 3 commits 9da010f, 7709a1b, d001e7a by Haiku from briefs/T1.1-haiku.md; orchestrator re-ran the acceptance tests: imports OK, no old import paths, data paths unchanged, collectors write to data/, data/info.db and data/raw/ still ignored, no data files committed.
 - T1.2: 7 move commits eb8387c..700b6e3 (Haiku, briefs/T1.2-haiku.md). Verification per D-016 in reports/T1.2_verification.md: (a) 27/27 PASS (hourly grid via D-019 noise rule); (b) 22/27 match committed reports, 5 hourly-pool files differ by data drift; paper ledgers unchanged. README paths fixed; TRIAL_LOG path note appended.
 - Process: D-017 batch cadence, D-018 push gating.
+- T4.3 Layer D via harness with prereg costs (Sonnet, 33537a8), reported only: 5-factor median split Sharpe 0.32 (30/45 positive), negative at costs x2 (-0.37); low-vol 0.07; DSR ~0.001 at N=1,205. Excluded from pass/fail (prereg §2).
 - T2.8 approved by owner. D-024 auto-rendered post images (T5.7a). Layer C method approved; D-025..D-030 logged.
 - T3 build (Sonnet, d63ea0f..20fffdd): xsection/layer_c/, 118 tests. Full 24h run (45 splits x 5 seeds x 3 models, 51 min): 0/4 configs pass prereg §4. Best: MLP median split Sharpe 0.158, 25/45 splits positive (needs 27), DSR 0.012 at N=1,203. D-031 flat-split fix.
 - Plan v2 roadmap T2–T6 (D-020, 15057b5). D-021 DSR variance term, D-022 $100k slippage book.
