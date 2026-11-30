@@ -75,5 +75,12 @@ Every T3–T5 result appends its configurations to `prereg/TRIAL_LOG.md` before 
 | T6.3 | Compliance re-check | current ESMA, BaFin, CSA/CIRO guidance (re-checked, not assumed from the Nov 2026 report) | compliance section with sources and access dates, marked "not legal advice" | Each rule quoted with source and date | — | O |
 | T6.4 | Finalize | 30 days of bot data from T5.9 | final plan, revenue cases filled with real data | Owner sign-off | T5.9 | O |
 
+## T7 — Content pipeline (D-033; starts after T5.9)
+| # | Task | Inputs | Outputs | Acceptance test | Dep | M |
+|---|---|---|---|---|---|---|
+| T7.1 | n8n workflows | committed signals, images, ledgers | scheduled X posts (bot account) and TikTok uploads from repo artifacts; budget guard reused | Dry-run workflow posts to a private target; schedule and budget guard verified | T5.9 | S |
+| T7.2 | Animated explainer videos | model data, D-024 render page, owner's reference reels | short data-driven animations (factor space, regime gauge, P&L) rendered in code | Renders headless from fixtures; owner approves style against his reference videos | T5.7a | S, O review |
+| T7.3 | TikTok account + API access | owner account | TikTok Content Posting API app approved; compliance checklist (finfluencer rules, AI-content labels) | Owner signs checklist; one private test post | T7.1 | owner + O |
+
 ## Out of scope (until a task says otherwise)
 Real money or exchange keys · paid signals (needs a securities lawyer first) · new data vendors that cost money · sub-hour horizons (report §4) · more than 10 regime inputs.
