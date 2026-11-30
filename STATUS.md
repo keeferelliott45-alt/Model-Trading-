@@ -1,6 +1,6 @@
 # STATUS.md — session handoff (update last, every session)
 
-**Updated:** 2026-11-29 · **Current task:** Layer C done (FAIL all horizons, D-032). Next: owner OK on Layer A/B method notes and on drafting PREREG v2.
+**Updated:** 2026-11-29 · **Current task:** Owner decisions: Layer B rule-3 reading (D-035), which PREREG v2 hypotheses to sign (prereg/PREREG_v2_DRAFT.md). No layer has passed prereg-v1 yet.
 
 ## Done
 - Phase 0 run: report (13 pages) and repo read.
@@ -11,6 +11,7 @@
 - T1.1 (D-015): connector code moved to connectors/ (sources, collectors, store) in 3 commits 9da010f, 7709a1b, d001e7a by Haiku from briefs/T1.1-haiku.md; orchestrator re-ran the acceptance tests: imports OK, no old import paths, data paths unchanged, collectors write to data/, data/info.db and data/raw/ still ignored, no data files committed.
 - T1.2: 7 move commits eb8387c..700b6e3 (Haiku, briefs/T1.2-haiku.md). Verification per D-016 in reports/T1.2_verification.md: (a) 27/27 PASS (hourly grid via D-019 noise rule); (b) 22/27 match committed reports, 5 hourly-pool files differ by data drift; paper ledgers unchanged. README paths fixed; TRIAL_LOG path note appended.
 - Process: D-017 batch cadence, D-018 push gating.
+- T4.1 Layer A (HMM-2, HMM-3, logistic, logistic-prereg; 88163a7, 4f0acba): all FAIL every rule (scaling by p_t cuts exposure and hurts; median split Sharpe of the difference -0.80..-0.88), PBO 0.42. T4.2 Layer B (400f5c6): basket11 median split Sharpe 0.71, 38/45 positive, costs x2 0.58, +1 day 0.81 (rules 1,2,4,5 PASS) but PBO 0.50 over 2 configs fails rule 3; etf20 0.33, 42/45, same rule-3 fail. DSR basket11 0.14 at N=1,218. D-035 drift fix. Trials 1,219. PREREG v2 drafted (unsigned).
 - Layer C 12h and 6h full runs: FAIL (D-032); Layer C PBO over 12 configs 0.52. Plan: T7 content pipeline added (D-033).
 - T4.3 Layer D via harness with prereg costs (Sonnet, 33537a8), reported only: 5-factor median split Sharpe 0.32 (30/45 positive), negative at costs x2 (-0.37); low-vol 0.07; DSR ~0.001 at N=1,205. Excluded from pass/fail (prereg §2).
 - T2.8 approved by owner. D-024 auto-rendered post images (T5.7a). Layer C method approved; D-025..D-030 logged.
