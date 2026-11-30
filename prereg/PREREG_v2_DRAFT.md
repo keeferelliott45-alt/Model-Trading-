@@ -42,6 +42,9 @@ Layer C ranks coins correctly (out-of-sample rank IC 0.059–0.081, above the G-
 | V2-H2 | Weekly horizon for Layer C | Target = forward 168h residual rank; rebalance weekly; same features, models, seeds, band rule | 4 | none |
 | V2-H3 | On-chain block for Layer A | Add 2 inputs (stays ≤ 10): BTC exchange net flow 7-day z-score and BTC MVRV z-score (CoinMetrics community, free) | 3 (same 3 model types) | none |
 | V2-H4 | Positioning/whale block | Open-interest change and large-wallet flows as Layer C features | 4 | Paid or keyed data (OI history, whale flows); owner approves a data budget first |
+| V2-H6 | Jane-Street-style sequence model with online learning (Layer C, weekly horizon) | Per-coin GRU over the last 168 hourly feature vectors (1-layer GRU + 2 linear layers, ReLU, dropout; AdamW lr 5e-4, wd 0.01, grad clip 1.0); auxiliary heads for the 6h, 12h, 24h targets alongside the main 168h target (summed R²-style losses); market-average features per timestamp; walk-forward evaluation with one AdamW step (lr 3e-4) per new day on the main target (online learning). Source: E. Volkova, Jane Street 2024 (online learning +0.008 CV, the largest reported gain) | 2 (GRU offline, GRU + online) | none |
+| V2-H7 | Hull-Tactical-style sizing for the stacked book (B + D) | Per-sleeve expected return μ and volatility σ from trailing out-of-sample data; position = clip(1 + k·tanh(μ/(σ²·s)), 0, 2) × base weights (bounded fractional Kelly, falls back to the plain book when k = 0); vol-normalized; new = 0.75·new + 0.25·previous smoothing; k, s fit only on training data of each split. Source: MarcosSaade/optimal-sp500, QuasarHeart Hull solution | 2 (plain book, Kelly-tanh book) | none |
+| V2-H8 | Short-side risk control (Layers C, D) | Shorts restricted to coins listed ≥ 180 days and in the top-20 by 30-day dollar volume; per-coin short cap 5% of gross. Motivation: a single short squeeze (EVAA +188% in a day) dominated recent losses | 2 (with / without) | none |
 | V2-H5 | Crowd sentiment | Daily crowd index from the T5.5 X List reader, tested as a contrarian/crowding feature | 2 | T5.5 built and ≥ 6 months of collected data |
 
 ## Rules for v2 trials
@@ -50,5 +53,5 @@ Layer C ranks coins correctly (out-of-sample rank IC 0.059–0.081, above the G-
 - Configurations are appended to TRIAL_LOG before any card is written.
 
 ## Owner decisions so far (D-036, D-037)
-- Register V2-H2 and V2-H3 as research only. V2-H4 rejected (no data budget). V2-H5 gated on its 6-month rule. V2-H1 deferred until any real-capital decision.
+- Register V2-H2 and V2-H3 as research only. V2-H6, V2-H7, V2-H8 proposed 2026-11-30 from published competition solutions (owner to approve). V2-H4 rejected (no data budget). V2-H5 gated on its 6-month rule. V2-H1 deferred until any real-capital decision.
 - Still needed: owner signature on this v2 before any v2 trial runs.
