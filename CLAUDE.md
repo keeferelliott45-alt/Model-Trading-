@@ -40,7 +40,7 @@ Every layer emits the same schema so `stack/` can plug it in unchanged:
 
 ## Conventions
 - Costs (D-012): Hyperliquid perps 9.5 bps per fill + realized funding + square-root slippage (Y·σ_daily·sqrt(Q/ADV), Y=1); non-Hyperliquid assets 5 bps per fill + slippage + short borrow (CRWV 3%/yr, others 0.5%/yr, D-014). Stress = costs ×2.
-- The paper track detects breakage only; never claim an edge from it (D-012).
+- The paper track detects breakage only; never claim an edge from it (D-012). No component has passed validation (D-037): every post, methodology doc and bio states that plainly; the DSR ≥ 0.95 gate stays for any "this works" claim or real capital.
 - Posts mentioning an asset the owner holds carry a direction tag, "[position: long BTC]" / "[position: short BTC]" (D-013, D-014).
 - DSR trial count = 1,199 + every later trial, never reduced (D-014).
 - Every signal is decided at bar close t and filled at the close of t+1 (1-bar delay) at minimum.
