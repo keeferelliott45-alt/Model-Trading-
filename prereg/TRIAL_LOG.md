@@ -44,6 +44,7 @@ Report errata (D-OPEN-3): no "pairs" test exists in this repo; the funding/carry
 | id | date | family | universe / data | configs | best result | verdict | source |
 |---|---|---|---|---|---|---|---|
 | C-h24 | 2026-11-29 | Layer C alt-pool cross-section, h=24h, LGBM/CatBoost/MLP/blend | PIT top-30 Bitget crypto perps hourly | 4 | 0.40 median split Sharpe (mlp) | 0/4 configs pass rules 1-5 (PBO 0.19) | reports/layerC_h24.md |
+| D-L | 2026-11-30 | Layer D factor blend via harness, prereg costs (reported only) | PIT top-30 Bitget crypto perps | 2 | median split Sharpe 5factor 0.32; lowvol_only 0.07 | reported only | reports/layerD.md |
 
 _T0.2 verification 2026-11-29: all experiment commits 33429e0..4387004 map to rows above; the funding-feature option (48b2db8) was never run, so it is not a trial. Total stays 1,178._
 
