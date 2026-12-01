@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "layerAB"
 BASKET9 = ["BTC", "ETH", "CRWV", "MU", "AMD", "AVGO", "CEG", "DLR", "FCX"]  # Layer A risk-on basket (D-014)
 BASKET11 = BASKET9 + ["GLD", "SLV"]  # Layer B universe
+BASKET_V2 = ["BTC", "ETH", "CRWV", "AMD", "AVGO", "CEG", "GLD", "SLV", "IREN"]  # v2 basket (D-038)
 YF = {"BTC": "BTC-USD", "ETH": "ETH-USD"}
 HL = ("BTC", "ETH")
 PPY = 252  # business-day calendar
