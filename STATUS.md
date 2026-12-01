@@ -1,8 +1,9 @@
 # STATUS.md — session handoff (update last, every session)
 
-**Updated:** 2026-12-01 · **Current task:** D-040 Layer C book fix + V2-H2 (running), V2-H3 (next/parallel). v2 scope fixed by D-043: only H2, H3 run; H6 rejected; H7/H8/H9 ran without approval (D-042, 12 trials, N=1,231). Short cap is a Layer E rule (D-041). Nothing has passed validation (D-037).
+**Updated:** 2026-12-01 · **Current task:** none. v2 approved scope (H2, H3) complete: both FAIL. N=1,238. Awaiting owner direction. Nothing has passed validation (D-037).
 
 ## Done
+- D-040 corrected Layer C book: all 12 v1 configs worse (h24 MLP 0.16 → -0.13); PBO 0.65. V2-H2 weekly Layer C: best MLP 0.29, 25/45, FAIL. D-041 short rule lifts the corrected h24 MLP book to 0.73 (risk rule, no edge claim).
 - V2-H3 on-chain Layer A (b5b9f3c): hmm2 -0.50 (8/45), hmm3 -0.84 (7/45), logit -0.63 (12/45), PBO 0.76: all FAIL. CoinMetrics flow data is 'flash' (revisable, not point-in-time). N=1,234.
 - Phase 0 run: report (13 pages) and repo read.
 - Created CLAUDE.md (rules, architecture, Phase 0 protocol, model routing), PLAN.md (draft v1), DECISIONS.md (7 accepted, 8 open), briefs/TEMPLATE.md, prereg/TRIAL_LOG.md (backfilled: 1,178 configurations), business/BUSINESS_PLAN.md outline, empty layer folders (regime, trend, xsection, factors, stack, validation, bot).
