@@ -89,3 +89,17 @@ It applies to every book Layer E sizes and to any paper track. The implementatio
 
 ## D-042: Scope correction on prereg v2 (owner, 2026-12-01)
 D-036 approved only V2-H2 and V2-H3. V2-H6, H7, H8 and H9 were added by the orchestrator on its own judgment from the competition research. They were registered in D-039 by reading "continue onto next tasks go auto" as a signature, which the owner never stated as "signed". H9 (6 configs), H8 (4) and H7 (2) have already run, so the trial count rose from 1,219 to 1,231. That count stays as is and is never reduced. H6 is on hold and may not run until the owner explicitly approves it. H2 and H3 stay approved under D-036. Rule from now on: a hypothesis runs only after the owner names it explicitly, and a general "go" does not approve one.
+
+## D-043: v2 scope confirmed (owner, 2026-12-01)
+Owner confirmed the drift recorded in D-042, and confirmed the named-hypothesis-only rule. A "continue" or "go" never implies approval.
+- **V2-H6 REJECTED**, same status as H4: Layer C has failed across 4 model types at all 3 horizons, and the report finds deep learning does not help at this sample size and horizon.
+- **V2-H3 approved to run.**
+- **V2-H2** continues (D-036).
+- **No other v2 hypothesis may run.**
+
+How V2-H3 is run (orchestrator's reading, per D-038):
+- Risk-on basket = the v2 basket without GLD and SLV (BTC, ETH, CRWV, AMD, AVGO, CEG, IREN).
+- Logistic label = the prereg label on the 9-asset v2 basket (D-035 form).
+- Configs: HMM-2, HMM-3, logistic.
+- Inputs: the 8 v1 inputs plus BTC exchange net-flow 7-day z-score and BTC MVRV z-score, both from the CoinMetrics community API, lagged 1 business day.
+- If either series is not free on the community tier, H3 stops and is reported. No substitute series.

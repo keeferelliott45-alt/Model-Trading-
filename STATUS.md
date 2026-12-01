@@ -1,6 +1,6 @@
 # STATUS.md — session handoff (update last, every session)
 
-**Updated:** 2026-12-01 · **Current task:** V2-H9 competition-model leaderboard (Sonnet, briefs/V2-H9-sonnet.md). Prereg v2 signed (D-039), basket per D-038. Queue: H8, H7, H2, H6, H3. Nothing has passed validation (D-037).
+**Updated:** 2026-12-01 · **Current task:** D-040 Layer C book fix + V2-H2 (running), V2-H3 (next/parallel). v2 scope fixed by D-043: only H2, H3 run; H6 rejected; H7/H8/H9 ran without approval (D-042, 12 trials, N=1,231). Short cap is a Layer E rule (D-041). Nothing has passed validation (D-037).
 
 ## Done
 - Phase 0 run: report (13 pages) and repo read.
