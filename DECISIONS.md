@@ -79,3 +79,13 @@ Asked to reply "signed" or name what to drop; owner replied with the D-038 baske
 ## D-040: Layer C book breaks D-025 gross and neutrality (found in V2-H8 review, 2026-12-01)
 The V2-H8 run measured the Layer C 24h book at mean gross 0.58 long and 2.16 short. D-025 specifies a dollar-neutral book at gross 1 (0.5 long, 0.5 short), and the prereg caps gross leverage at 2×. The cause is the 38 bps band: it keeps held weights and never renormalizes them. That is an implementation bug against a declared design, not a method choice, so all v1 Layer C results (C-h24, C-h12, C-h6) and V2-H8-C ran on a book that is not the registered one.
 Fix (bug fix, no new method): after the band step, scale each side down proportionally so long gross ≤ 0.5 and short gross ≤ 0.5. The band rule is otherwise unchanged. Rerun the Layer C 24h, 12h and 6h books from cached predictions, with no retraining. Report the corrected results next to the originals without replacing them, and add no new trial count (same configs, as with D-031). V2-H2 and V2-H6 use the corrected book. The V2-H8 C result (1.00) is mostly the filter cutting excess short gross, so it is not evidence for the filter itself; rerun V2-H8-C on the corrected book and report it, again with no new count.
+
+## D-041: Short-side cap becomes a Layer E risk rule (owner, 2026-12-01)
+The owner directed that the V2-H8 short rule be applied as a fixed Layer E sizing rule, whatever the DSR outcome. It is risk management, not a trial for edge, so it adds no trial count. The rule:
+- shorts are allowed only in coins listed ≥ 180 days and in the point-in-time top-20 by 30-day dollar volume;
+- each short is capped at 5% of gross, with no redistribution;
+- the existing per-asset cap of ≤ 20% of gross still applies.
+It applies to every book Layer E sizes and to any paper track. The implementation is `factors/short_filter.py`, wired in when `stack/` is built.
+
+## D-042: Scope correction on prereg v2 (owner, 2026-12-01)
+D-036 approved only V2-H2 and V2-H3. V2-H6, H7, H8 and H9 were added by the orchestrator on its own judgment from the competition research. They were registered in D-039 by reading "continue onto next tasks go auto" as a signature, which the owner never stated as "signed". H9 (6 configs), H8 (4) and H7 (2) have already run, so the trial count rose from 1,219 to 1,231. That count stays as is and is never reduced. H6 is on hold and may not run until the owner explicitly approves it. H2 and H3 stay approved under D-036. Rule from now on: a hypothesis runs only after the owner names it explicitly, and a general "go" does not approve one.
