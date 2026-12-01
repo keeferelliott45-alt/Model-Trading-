@@ -30,6 +30,7 @@
 - Tag `prereg-v1` exists locally on commit 70301aa but GitHub refused the tag push from this session (HTTP 403, session policy). Owner to create it: GitHub → Releases → new tag `prereg-v1` on commit 70301aa, or push it from a local clone.
 
 ## Parking lot
+- Layer D book: the EVAA squeeze on 2026-11-29 cost -96% in one day (V2-H8). Layer D sizing has no per-coin cap; the H8 filter cuts this to -12%. Revisit only under a new registered hypothesis.
 - paper/SPEC.md (retired tracks) and prereg/PREREG_2026-12.md line 28 still cite pre-move paths; both are frozen documents, left as historical record.
 - Open-interest history source (needs key: Coinalyze/CoinGlass) — D-OPEN-5.
 - Real whale-wallet data (Etherscan/Arkham key).
