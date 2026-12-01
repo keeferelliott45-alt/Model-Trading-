@@ -84,3 +84,8 @@ Contestant full-sample OOS Sharpe (annualised, aggregated series): trend 0.72, r
 - Benchmarks are executed with the same monthly decision/fill convention and costs; the first is equal-weight over the assets available that month, not a true buy-and-hold.
 
 Wall time: 901s
+
+## Orchestrator review (2026-12-01)
+- `kelly` is long-only on the basket at a 10% vol target, so most of its Sharpe is basket beta: its 1.20 is about the same as the equal-weight basket's 1.21, and SPA p = 1.0 against both benchmarks. Read it as "risk-managed buy-and-hold", not as forecasting skill.
+- The three competition ML models (LightGBM, MLP, GRU) all have negative medians on 9 assets at a monthly horizon. Ranking 9 names cross-sectionally leaves too few names and too few independent months for them to learn from.
+- Accepted: the return matches the brief, and tests pass 145/145.
