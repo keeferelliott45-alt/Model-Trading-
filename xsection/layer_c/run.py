@@ -256,7 +256,7 @@ def run_horizon(h: int, splits_rng=(0, N_SPLITS_FULL - 1), seeds=SEEDS_FULL, smo
         append_trial(h, f"{med[best]:.2f} median split Sharpe ({best})", verdict)
     N = trial_count()
     gh = grid_all[0].hour
-    ppy, block = (365, 21) if h <= 24 else (8760 / h, 3)  # weekly series: 52 periods/year, ~3-period blocks
+    ppy, block = (365, 21) if h <= 24 else (round(8760 / h), 3)  # weekly series: 52 periods/year, ~3-period blocks
     if h <= 24:
         btc, gld = btc_gld_daily(gh)
     else:
