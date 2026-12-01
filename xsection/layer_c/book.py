@@ -129,8 +129,9 @@ def _blocks(grid: pd.DatetimeIndex, h: int):
     return np.split(np.arange(len(grid)), brk)
 
 
-def run_nets(pred_wide: pd.DataFrame, slope, ctx: BookContext, band: float = BAND) -> dict:
+def run_nets(pred_wide: pd.DataFrame, slope, ctx: BookContext, band: float = BAND, weight_filter=None) -> dict:
     """pred_wide: grid-label x coin predictions (NaN = no prediction / non-member). Contiguous blocks start flat.
+    weight_filter: optional callable(W DataFrame) -> W applied to each block's band weights (V2-H8 short filter); None = unchanged.
     Returns net period returns {base, costs_x2, delay1} indexed by grid label, plus 'weights'."""
     grid = pred_wide.index
     P = pred_wide.reindex(columns=ctx.columns).to_numpy(float)
@@ -140,6 +141,8 @@ def run_nets(pred_wide: pd.DataFrame, slope, ctx: BookContext, band: float = BAN
     for b in _blocks(grid, ctx.h):
         g = grid[b]
         W = pd.DataFrame(band_weights(P[b], s[b] if isinstance(s, np.ndarray) else s, band), index=g, columns=ctx.columns)
+        if weight_filter is not None:
+            W = weight_filter(W)
         wts.append(W)
         kw = dict(cost_model=ctx.cost_model, sigma_daily=ctx.sigma.loc[g], adv_usd=ctx.adv.loc[g], delay=0)
         out["base"].append(run_book(W, ctx.R.loc[g], funding=ctx.fund.loc[g], **kw)["net"])
