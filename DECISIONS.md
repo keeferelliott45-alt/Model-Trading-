@@ -69,3 +69,9 @@ _D-OPEN-1 … D-OPEN-8 resolved by D-008 and D-009 above; kept below for history
 - **D-OPEN-6 Layer B universe.** Report: "all 11 assets" (BTC, ETH, CRWV, MU, AMD, AVGO, CEG, FCX, GLD, SLV, DLR). Existing trend work used 20 cross-asset ETFs (Sharpe 0.41, 2008–2026). Proposal: **11-asset basket as the traded Layer B; the 20-ETF version kept as a benchmark/diversifier sleeve only if it passes the harness.** Note CRWV (2025 IPO) has short history.
 - **D-OPEN-7 Trial count for DSR.** ~1,180 logged configurations (see prereg/TRIAL_LOG.md), many highly correlated. Proposal: **report DSR at both N=1,180 (conservative) and an effective N from clustering trial return series.**
 - **D-OPEN-8 X handle and residency facts.** Bio must name who runs the bot (report §5). Need the owner's chosen human handle. Compliance section assumes residence Germany, citizenship Canada (owner's brief).
+
+## D-038 — v2 basket (owner, 2026-12-01)
+Owner: "I want btcm eth, crwv, amd, avgo, ceg, gld, slv, iren". v2 basket (9): BTC, ETH, CRWV, AMD, AVGO, CEG, GLD, SLV, IREN. MU, FCX, DLR dropped; IREN added. Applies to every v2 trial; v1 results stay as recorded under the frozen v1 basket. Costs: BTC, ETH on Hyperliquid (9.5 bps + funding); others 5 bps + slippage + borrow. IREN borrow set to 3%/yr (same tier as CRWV: high short interest; owner may change). Data: Yahoo daily (connectors/layerab.yf_panel).
+
+## D-039 — prereg v2 signed (owner, 2026-12-01)
+Asked to reply "signed" or name what to drop; owner replied with the D-038 basket and "continue onto next tasks go auto". Read as signature of v2 with H2, H3, H6, H7, H8, H9 registered (H1 deferred, H4 rejected, H5 gated). H9 uses the D-038 basket. All v2 results are research only (D-037). Tag `prereg-v2` created locally; owner pushes tags (session policy). Run order: H9, H8, H7, H2, H6, H3.

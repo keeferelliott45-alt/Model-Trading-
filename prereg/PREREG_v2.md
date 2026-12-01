@@ -1,4 +1,4 @@
-# Pre-registration v2 — DRAFT (not signed, not in force)
+# Pre-registration v2 — SIGNED 2026-12-01 (D-039)
 
 Drafted 2026-11-30 after Layer C failed prereg-v1 at every horizon (D-032). v1 stays frozen and in force; v2 only adds new, pre-declared hypotheses. Nothing here may be run until the owner signs it and it is tagged `prereg-v2`.
 
@@ -45,7 +45,7 @@ Layer C ranks coins correctly (out-of-sample rank IC 0.059–0.081, above the G-
 | V2-H6 | Jane-Street-style sequence model with online learning (Layer C, weekly horizon) | Per-coin GRU over the last 168 hourly feature vectors (1-layer GRU + 2 linear layers, ReLU, dropout; AdamW lr 5e-4, wd 0.01, grad clip 1.0); auxiliary heads for the 6h, 12h, 24h targets alongside the main 168h target (summed R²-style losses); market-average features per timestamp; walk-forward evaluation with one AdamW step (lr 3e-4) per new day on the main target (online learning). Source: E. Volkova, Jane Street 2024 (online learning +0.008 CV, the largest reported gain) | 2 (GRU offline, GRU + online) | none |
 | V2-H7 | Hull-Tactical-style sizing for the stacked book (B + D) | Per-sleeve expected return μ and volatility σ from trailing out-of-sample data; position = clip(1 + k·tanh(μ/(σ²·s)), 0, 2) × base weights (bounded fractional Kelly, falls back to the plain book when k = 0); vol-normalized; new = 0.75·new + 0.25·previous smoothing; k, s fit only on training data of each split. Source: MarcosSaade/optimal-sp500, QuasarHeart Hull solution | 2 (plain book, Kelly-tanh book) | none |
 | V2-H8 | Short-side risk control (Layers C, D) | Shorts restricted to coins listed ≥ 180 days and in the top-20 by 30-day dollar volume; per-coin short cap 5% of gross. Motivation: a single short squeeze (EVAA +188% in a day) dominated recent losses | 2 (with / without) | none |
-| V2-H9 | Competition-model leaderboard on the target basket, monthly | Each published winning method (LightGBM G-Research style, DRW 3-layer MLP + MSE/Pearson loss, Jane Street GRU + online learning, Hull bounded-Kelly sizing, Hull 4th-place reversal + risk control, plus our Layer B trend) trained on the 11 assets (BTC, ETH, CRWV, MU, AMD, AVGO, CEG, FCX, GLD, SLV, DLR) with a 1-month forward target, monthly rebalance, v1 costs. Ranked by monthly out-of-sample return and median CPCV split Sharpe after costs (30-day embargo); buy-and-hold basket and 60/40 BTC/GLD shown as benchmarks. Leaderboard is research only (D-037) | 6 | none |
+| V2-H9 | Competition-model leaderboard on the target basket, monthly | Each published winning method (LightGBM G-Research style, DRW 3-layer MLP + MSE/Pearson loss, Jane Street GRU + online learning, Hull bounded-Kelly sizing, Hull 4th-place reversal + risk control, plus our Layer B trend) trained on the 9-asset v2 basket (BTC, ETH, CRWV, AMD, AVGO, CEG, GLD, SLV, IREN; D-038) with a 1-month forward target, monthly rebalance, v1 costs. Ranked by monthly out-of-sample return and median CPCV split Sharpe after costs (30-day embargo); buy-and-hold basket and 60/40 BTC/GLD shown as benchmarks. Leaderboard is research only (D-037) | 6 | none |
 | V2-H5 | Crowd sentiment | Daily crowd index from the T5.5 X List reader, tested as a contrarian/crowding feature | 2 | T5.5 built and ≥ 6 months of collected data |
 
 ## Rules for v2 trials
@@ -55,4 +55,4 @@ Layer C ranks coins correctly (out-of-sample rank IC 0.059–0.081, above the G-
 
 ## Owner decisions so far (D-036, D-037)
 - Register V2-H2 and V2-H3 as research only. V2-H6, V2-H7, V2-H8, V2-H9 proposed 2026-11-30 from published competition solutions (owner to approve). V2-H4 rejected (no data budget). V2-H5 gated on its 6-month rule. V2-H1 deferred until any real-capital decision.
-- Still needed: owner signature on this v2 before any v2 trial runs.
+- Signed by owner 2026-12-01 (D-039): H2, H3, H6, H7, H8, H9 registered; basket per D-038.
