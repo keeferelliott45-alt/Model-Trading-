@@ -40,5 +40,27 @@ def build_inputs(raw: dict[str, pd.Series], btc_close: pd.Series, gld_close: pd.
     return out[INPUT_NAMES]
 
 
+ONCHAIN_NAMES = ["btc_netflow_z7", "btc_mvrv_z"]
+
+
+def _lag_to_index(s: pd.Series, lag: int, index: pd.DatetimeIndex) -> pd.Series:
+    """Same lag mechanics as build_inputs.L: observation date + `lag` business days, forward-filled onto `index`."""
+    s = s.dropna().copy()
+    s.index = pd.DatetimeIndex(s.index) + pd.tseries.offsets.BDay(lag)
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    return s.reindex(s.index.union(index)).ffill().reindex(index)
+
+
+def build_onchain_inputs(flow_in: pd.Series, flow_out: pd.Series, mvrv: pd.Series, index: pd.DatetimeIndex, lag: int = 1) -> pd.DataFrame:
+    """V2-H3 (D-043): btc_netflow_z7 = 252d z-score of the trailing 7-calendar-day exchange net flow (inflow - outflow, native units);
+    btc_mvrv_z = 252d z-score of MVRV. Inputs are daily (7-day sum uses days <= d), lagged `lag` business days like build_inputs, then
+    z-scored on the business-day index with the same expanding-until-252 (min 30) `zscore`. Trailing windows only."""
+    net7 = (flow_in - flow_out).sort_index().rolling(7, min_periods=7).sum()
+    out = pd.DataFrame(index=index)
+    out["btc_netflow_z7"] = zscore(_lag_to_index(net7, lag, index), 252)
+    out["btc_mvrv_z"] = zscore(_lag_to_index(mvrv, lag, index), 252)
+    return out[ONCHAIN_NAMES]
+
+
 def sample_start(inputs: pd.DataFrame) -> pd.Timestamp:
     return inputs.dropna().index[0]

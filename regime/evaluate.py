@@ -40,23 +40,28 @@ def basket_labels(C: pd.DataFrame, Wb: pd.DataFrame):
     return next_ret, label
 
 
-def prereg_label(Cfull: pd.DataFrame) -> pd.Series:
-    """D-035: prereg §2 label = equal-weight 11-asset basket, each asset from when it exists, compounded over t+1..t+20, > 0."""
-    r = Cfull[L.BASKET11].pct_change()
+def prereg_label(Cfull: pd.DataFrame, label_names=None) -> pd.Series:
+    """D-035: prereg §2 label = equal-weight 11-asset basket, each asset from when it exists, compounded over t+1..t+20, > 0.
+    `label_names` (default BASKET11 = v1) lets V2-H3 use the 9-asset v2 basket."""
+    r = Cfull[list(label_names) if label_names is not None else L.BASKET11].pct_change()
     b = r.mean(axis=1, skipna=True).where(r.notna().any(axis=1))  # equal weight over assets with a return that day
     lg = np.log1p(b)
     fwd20 = np.expm1(lg[::-1].rolling(20).sum()[::-1].shift(-1))
     return (fwd20 > 0).astype(float).where(fwd20.notna())
 
 
-def prepare():
-    Cfull, Vfull = L.basket_panel(L.BASKET11)
-    names = L.BASKET9
+def prepare(names=None, universe=None, label_names=None, extra_inputs=None):
+    """Defaults reproduce v1 exactly. V2-H3 passes names (risk-on basket), universe (all panel columns, must contain BTC and GLD),
+    label_names (prereg label basket) and extra_inputs (frame on the business-day index, appended to the 8 frozen inputs)."""
+    Cfull, Vfull = L.basket_panel(universe if universe is not None else L.BASKET11)
+    names = list(names) if names is not None else L.BASKET9
     C, V = Cfull[names], Vfull[names]
     Wb = inverse_vol_basket(C)
     next_ret, label = basket_labels(C, Wb)
     raw = L.macro_series()
     X = RI.build_inputs(raw, Cfull["BTC"], Cfull["GLD"], Cfull.index, L.LAGS)
+    if extra_inputs is not None:
+        X = pd.concat([X, extra_inputs.reindex(X.index)], axis=1)
     first = RI.sample_start(X)
     last_ok = Cfull.index[-4]  # R at offset 2 needs t+3
     sample = X.dropna().index
@@ -65,7 +70,7 @@ def prepare():
     R1, R2 = L.period_returns(C, 1), L.period_returns(C, 2)
     bench = {"btc": L.period_returns(Cfull[["BTC"]], 1)["BTC"].reindex(sample),
              "gld": L.period_returns(Cfull[["GLD"]], 1)["GLD"].reindex(sample)}
-    label_prereg = prereg_label(Cfull)
+    label_prereg = prereg_label(Cfull, label_names)
     return dict(label_prereg=label_prereg, C=C, Cfull=Cfull, Wb=Wb, next_ret=next_ret, label=label, X=X, sample=sample, cm=cm, sigma=sigma, adv=adv,
                 f1=f1, f2=f2, R1=R1, R2=R2, bench=bench, names=names)
 
@@ -86,13 +91,13 @@ def sharpe_rows(x: np.ndarray, ppy: int = L.PPY) -> float:
     return float(x.mean() / sd * np.sqrt(ppy)) if sd and sd > 0 else 0.0  # D-031: flat -> 0
 
 
-def run_config(P: dict, cfg: str, unscaled: dict, seed: int = 0):
+def run_config(P: dict, cfg: str, unscaled: dict, seed: int = 0, label_key: str | None = None):
     """Returns (splits_df, pooled p Series, pooled diff nets {base,costs_x2,delay1}, pooled scaled nets)."""
     s = P["sample"]
     pos = P["C"].index.get_indexer(s)
     X = P["X"].loc[s].to_numpy(float)
     nr = P["next_ret"].reindex(s).to_numpy(float)
-    lab = P["label_prereg" if cfg == "logit_prereg" else "label"].reindex(s).to_numpy(float)
+    lab = P[label_key or ("label_prereg" if cfg == "logit_prereg" else "label")].reindex(s).to_numpy(float)
     Wb = P["Wb"].reindex(s)
     splits = cpcv_splits(s, label_horizon=HORIZON[cfg])
     rows, psum, pcnt = [], np.zeros(len(s)), np.zeros(len(s))
