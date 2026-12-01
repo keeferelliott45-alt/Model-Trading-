@@ -105,7 +105,7 @@ How V2-H3 is run (orchestrator's reading, per D-038):
 - If either series is not free on the community tier, H3 stops and is reported. No substitute series.
 
 ## D-044: Pushed before review (process slip, 2026-12-01)
-The D-040 book-fix commits (d9bb2d9 and the rerun commit) went out with the V2-H3 status push (031a067). They landed between the orchestrator's check of unpushed commits and the push, so they were pushed before the orchestrator reviewed them. That breaks D-018. Afterwards the checks passed: suite 168/168, D-040 tests 4/4, and old-book reproduction < 1e-9. Rule: when two agents commit at once, push by explicit commit (`git push origin <reviewed-sha>:main`) and never the whole branch.
+The D-040 book-fix commits (d9bb2d9 and the rerun commit) went out with the D-041/D-042 push (9df7d07). They landed between the orchestrator's check of unpushed commits and the push, so they were pushed before the orchestrator reviewed them. That breaks D-018. Afterwards the checks passed: suite 168/168, D-040 tests 4/4, and old-book reproduction < 1e-9. Rule: when two agents commit at once, push by explicit commit (`git push origin <reviewed-sha>:main`) and never the whole branch.
 
 ## D-045: V2-H2 result and D-040 reading (2026-12-01)
 - **V2-H2 (h=168): all 4 configs FAIL.** Best is MLP at 0.29 with 25/45 splits positive (27 needed). PBO 0.195. N=1,238.
