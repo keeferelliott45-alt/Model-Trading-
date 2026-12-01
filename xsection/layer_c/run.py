@@ -127,6 +127,21 @@ def rank_ic(pred: pd.Series, resid: pd.Series) -> float:
     return float((num / den.replace(0, np.nan)).mean())
 
 
+def btc_gld_period(index, grid_hour: int, h: int):
+    """Benchmarks for h > 24 (V2-H2): BTC and GLD returns over the same fill-to-exit window as the strategy, at the dates of `index`
+    (period start dates, grid hour `grid_hour`; filled at the close of t+1, exited h bars later; GLD over h/24 calendar days, forward-filled)."""
+    b = pd.read_parquet(data.ROOT / "data" / "bars" / "BTCUSDT.parquet")
+    b = b[~b.index.duplicated()].c
+    b = b.reindex(pd.date_range(b.index.min(), b.index.max(), freq="h"))
+    r = (b.shift(-(h + 1)) / b.shift(-1) - 1.0)
+    btc = r.reindex(pd.DatetimeIndex(index) + pd.Timedelta(hours=grid_hour))
+    btc.index = pd.DatetimeIndex(index)
+    g = pd.read_csv(data.ROOT / "cache" / "GLD.csv", parse_dates=["date"], index_col="date")["close"]
+    g = g.reindex(pd.date_range(g.index.min(), g.index.max(), freq="D")).ffill()
+    gr = (g.shift(-(h // 24)) / g - 1.0).reindex(pd.DatetimeIndex(index))
+    return btc.dropna(), gr.dropna()
+
+
 def btc_gld_daily(grid_hour: int):
     bars = data.ROOT / "data" / "bars" / "BTCUSDT.parquet"
     b = pd.read_parquet(bars)
@@ -220,7 +235,8 @@ def run_horizon(h: int, splits_rng=(0, N_SPLITS_FULL - 1), seeds=SEEDS_FULL, smo
     D.to_parquet(out_dir / "oos_daily.parquet")
     # PBO over every Layer C config run so far (all horizons present under this root)
     allcfg = []
-    for f in sorted(root.glob("h*/oos_daily.parquet")):
+    pbo_files = [out_dir / "oos_daily.parquet"] if h > 24 else sorted(root.glob("h*/oos_daily.parquet"))  # V2-H2: PBO over its own 4 configs
+    for f in pbo_files:
         x = pd.read_parquet(f)
         allcfg.append(x.add_prefix(f.parent.name + "_"))
     M = pd.concat(allcfg, axis=1, join="inner").dropna()
@@ -240,7 +256,11 @@ def run_horizon(h: int, splits_rng=(0, N_SPLITS_FULL - 1), seeds=SEEDS_FULL, smo
         append_trial(h, f"{med[best]:.2f} median split Sharpe ({best})", verdict)
     N = trial_count()
     gh = grid_all[0].hour
-    btc, gld = btc_gld_daily(gh)
+    ppy, block = (365, 21) if h <= 24 else (8760 / h, 3)  # weekly series: 52 periods/year, ~3-period blocks
+    if h <= 24:
+        btc, gld = btc_gld_daily(gh)
+    else:
+        btc, gld = btc_gld_period(D.index, gh, h)
     bench = {"BTC buy-and-hold": btc, "60/40 BTC/GLD": benchmark_60_40(btc, gld.reindex(btc.index).fillna(0.0))}
     md = [f"# Layer C h={h}h {'SMOKE ' if smoke else ''}report", "",
           f"Splits run: {sorted(split_res)} ({len(split_res)}), seeds {list(seeds)}, trial count N = {N}. "
@@ -249,9 +269,9 @@ def run_horizon(h: int, splits_rng=(0, N_SPLITS_FULL - 1), seeds=SEEDS_FULL, smo
         net = D[c].dropna()
         card = {"n_splits": int(S[S.config == c].sharpe.notna().sum()), "median_split_sharpe": float(med[c]),
                 "share_splits_positive": float(share[c]), "pbo": p,
-                "dsr": deflated_sharpe(net, N, periods_per_year=365),
-                "spa": {k: spa_test(net, b) for k, b in bench.items()},
-                "bootstrap": bootstrap_report(net, n_paths=10_000, mean_block=21, periods_per_year=365),
+                "dsr": deflated_sharpe(net, N, periods_per_year=ppy),
+                "spa": {k: spa_test(net, b, mean_block=block) for k, b in bench.items()},
+                "bootstrap": bootstrap_report(net, n_paths=10_000, mean_block=block, periods_per_year=ppy),
                 "stressed_median_split_sharpe": {"costs_x2": float(med2[c]), "delay_plus_1": float(med3[c])},
                 "rules": rules[c]}
         card["pass_all_rules"] = all(rules[c].values())
