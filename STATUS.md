@@ -1,6 +1,6 @@
 # STATUS.md — session handoff (update last, every session)
 
-**Updated:** 2026-11-29 · **Current task:** Owner decisions: Layer B rule-3 reading (D-035), which PREREG v2 hypotheses to sign (prereg/PREREG_v2_DRAFT.md). No layer has passed prereg-v1 yet.
+**Updated:** 2026-12-01 · **Current task:** V2-H9 competition-model leaderboard (Sonnet, briefs/V2-H9-sonnet.md). Prereg v2 signed (D-039), basket per D-038. Queue: H8, H7, H2, H6, H3. Nothing has passed validation (D-037).
 
 ## Done
 - Phase 0 run: report (13 pages) and repo read.
@@ -26,6 +26,7 @@
 2. Then T4 (Layers A, B, D): method note + owner OK per layer.
 
 ## Blockers
+- Tag `prereg-v2` exists locally on 60a3276; owner pushes it (same 403 policy as prereg-v1).
 - Tag `prereg-v1` exists locally on commit 70301aa but GitHub refused the tag push from this session (HTTP 403, session policy). Owner to create it: GitHub → Releases → new tag `prereg-v1` on commit 70301aa, or push it from a local clone.
 
 ## Parking lot
