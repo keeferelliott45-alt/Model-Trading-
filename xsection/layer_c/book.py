@@ -29,10 +29,25 @@ def target_weights(z: np.ndarray) -> np.ndarray:
     return w
 
 
-def band_weights(P: np.ndarray, slope, band: float = BAND) -> np.ndarray:
+def cap_side_gross(w: np.ndarray, cap: float = 0.5) -> np.ndarray:
+    """D-040: scale the long side and the short side down proportionally so each gross is <= cap. Never scales up, never flips a sign."""
+    w = np.asarray(w, float)
+    lg, sg = w[w > 0].sum(), -w[w < 0].sum()
+    out = w.copy()
+    if lg > cap:
+        out[w > 0] = w[w > 0] * (cap / lg)
+    if sg > cap:
+        out[w < 0] = w[w < 0] * (cap / sg)
+    return out
+
+
+def band_weights(P: np.ndarray, slope, band: float = BAND, cap_sides: bool = True) -> np.ndarray:
     """P: (T, K) predictions, NaN where the asset is not a universe member / has no prediction. slope: scalar or (T,).
     Move an asset from its current to its target weight only if slope * z_i * sign(dw_i) > band; assets leaving the
-    universe go to 0 (that trade always happens). Returns (T, K) weights; state starts flat."""
+    universe go to 0 (that trade always happens). Returns (T, K) weights; state starts flat.
+    cap_sides (D-040, default True): after the band step each side is scaled down proportionally so long gross <= 0.5 and
+    short gross <= 0.5; the scaled weights are what the book holds (they are the state for the next rebalance).
+    cap_sides=False reproduces the pre-D-040 book exactly."""
     T, K = P.shape
     slope = np.broadcast_to(np.asarray(slope, float), (T,))
     W = np.zeros((T, K))
@@ -49,6 +64,8 @@ def band_weights(P: np.ndarray, slope, band: float = BAND) -> np.ndarray:
         d = tgt - cur
         trade = (slope[i] * z * np.sign(d) > band) | (~m)
         cur = np.where(trade, tgt, cur)
+        if cap_sides:
+            cur = cap_side_gross(cur)
         W[i] = cur
     return W
 
@@ -129,7 +146,7 @@ def _blocks(grid: pd.DatetimeIndex, h: int):
     return np.split(np.arange(len(grid)), brk)
 
 
-def run_nets(pred_wide: pd.DataFrame, slope, ctx: BookContext, band: float = BAND, weight_filter=None) -> dict:
+def run_nets(pred_wide: pd.DataFrame, slope, ctx: BookContext, band: float = BAND, weight_filter=None, cap_sides: bool = True) -> dict:
     """pred_wide: grid-label x coin predictions (NaN = no prediction / non-member). Contiguous blocks start flat.
     weight_filter: optional callable(W DataFrame) -> W applied to each block's band weights (V2-H8 short filter); None = unchanged.
     Returns net period returns {base, costs_x2, delay1} indexed by grid label, plus 'weights'."""
@@ -140,7 +157,7 @@ def run_nets(pred_wide: pd.DataFrame, slope, ctx: BookContext, band: float = BAN
     wts = []
     for b in _blocks(grid, ctx.h):
         g = grid[b]
-        W = pd.DataFrame(band_weights(P[b], s[b] if isinstance(s, np.ndarray) else s, band), index=g, columns=ctx.columns)
+        W = pd.DataFrame(band_weights(P[b], s[b] if isinstance(s, np.ndarray) else s, band, cap_sides), index=g, columns=ctx.columns)
         if weight_filter is not None:
             W = weight_filter(W)
         wts.append(W)
