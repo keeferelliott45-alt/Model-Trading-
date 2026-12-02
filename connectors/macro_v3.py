@@ -262,7 +262,8 @@ def cot_net(market: str) -> pd.Series:
         return pd.DataFrame({"net": net.values}, index=d).sort_index()
     df = _snap(f"cot_net_{market}", f)
     s = df["net"].astype(float)
-    _gap(f"CFTC COT managed money net ({'gold' if market == 'GLD' else 'silver'})", f"{START}..today (156-wk z needs 3y warm-up)", _range(s.index[s.index >= START]))
+    _gap(f"CFTC COT managed money net ({'gold' if market == 'GLD' else 'silver'})", f"{START}..today (156-wk z needs a warm-up)", _range(s.index),
+         "full 2006+ history fetched; observations before 2016 serve only as z-score warm-up")
     return pd.Series(s.values, index=cot_knowledge_date(s.index)).groupby(level=0).last()
 
 
