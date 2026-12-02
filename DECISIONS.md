@@ -140,3 +140,10 @@ GDELT was dropped from the backtest because free history needs BigQuery billing.
   - The subagent's --dry runs saw H10 and H12 results before the final runs. No spec change followed, so this is disclosed and not a re-run.
   - D-040's per-side cap was applied to the V3 books as the spec requires.
 - Candidate for the forward paper track (breakage-only, D-012): H12 soft. Needs owner OK.
+
+## D-048: Owner delegates next steps (2026-12-02)
+The owner said "continue with what you think is best". The orchestrator chose three no-trial tasks. None of them adds a trial, posts publicly or spends money.
+1. T5.8b paper track for V3-H12 soft. Fake money, breakage detection only (D-012). Rules are frozen at commit 8902992. It runs on demand, because the permission check blocked earlier scheduling attempts.
+2. T5.7a Model Explorer, built on V3-H12 soft.
+3. A forward-only options snapshot collector: Yahoo option chains for the basket equities and ETFs, plus Deribit for BTC and ETH. This gives a future options layer point-in-time data. It does not register an options hypothesis and spends nothing.
+No new hypothesis runs without the owner naming it (D-042).
