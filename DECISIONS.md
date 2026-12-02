@@ -111,3 +111,11 @@ The D-040 book-fix commits (d9bb2d9 and the rerun commit) went out with the D-04
 - **V2-H2 (h=168): all 4 configs FAIL.** Best is MLP at 0.29 with 25/45 splits positive (27 needed). PBO 0.195. N=1,238.
 - **D-040 corrected book:** every Layer C v1 config gets worse (h24 MLP drops from 0.16 to −0.13). The old results were inflated by roughly 2× net short exposure in a falling alt market.
 - **D-041 short rule on the corrected h24 MLP book:** −0.13 → 0.73, 27/45 splits, costs ×2 0.46, DSR 0.011. Shorting young or illiquid coins is where the losses come from, which supports D-041 as a risk rule. This is not an edge claim, because H8 was unapproved (D-042).
+
+## D-046: Prereg v3 signed (owner, 2026-12-02)
+Owner: "OK macro + quant + gate", in response to the layer plan built from the owner's architecture note. prereg/PREREG_v3.md registers V3-H10 (macro context), V3-H11 (quant with positioning veto, raw vs residual) and V3-H12 (confluence gate), 2 configs each, which takes N from 1,238 to 1,244.
+Not approved, so not built:
+- the options layer (budget question open);
+- the D-046-numbered ultracode sandbox prompt (never sent; any future sandbox gets the next free number);
+- LLM theses (forward-only, parked).
+GDELT was dropped from the backtest because free history needs BigQuery billing.

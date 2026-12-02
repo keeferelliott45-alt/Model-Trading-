@@ -1,6 +1,6 @@
 # STATUS.md — session handoff (update last, every session)
 
-**Updated:** 2026-12-01 · **Current task:** none. v2 approved scope (H2, H3) complete: both FAIL. N=1,238. Awaiting owner direction. Nothing has passed validation (D-037).
+**Updated:** 2026-12-02 · **Current task:** prereg v3 (D-046): V3-H10 macro, V3-H11 quant + veto, V3-H12 confluence gate (Sonnet). Parked: options layer (budget), LLM theses (forward-only), GDELT (BigQuery). Nothing has passed validation (D-037).
 
 ## Done
 - D-040 corrected Layer C book: all 12 v1 configs worse (h24 MLP 0.16 → -0.13); PBO 0.65. V2-H2 weekly Layer C: best MLP 0.29, 25/45, FAIL. D-041 short rule lifts the corrected h24 MLP book to 0.73 (risk rule, no edge claim).
