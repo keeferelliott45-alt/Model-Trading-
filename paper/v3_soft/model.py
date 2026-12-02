@@ -126,7 +126,7 @@ def asset_state(dec: dict, C: pd.DataFrame, avail: pd.DataFrame, inp: pd.DataFra
             gate, reason = "flat", f"Flat: trend votes are mixed ({up} of {nv} up) or the position is inside the 25% hysteresis band."
         elif cc == -qs:
             gate = "blocked by macro"
-            reason = f"Blocked by macro: trend says {'long' if qs > 0 else 'short'} but macro context is against it ({_fmt_c(cc)})."
+            reason = f"Blocked by macro: trend says {'long' if qs > 0 else 'short'} but the macro model leans {'long' if cc > 0 else 'short'} ({int(cc):+d})."
         else:
             gate = "stopped"
             reason = (f"Stopped out: the {'long' if qs > 0 else 'short'} call lost more than 2 x 20-day vol x sqrt(5); "
