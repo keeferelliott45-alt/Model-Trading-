@@ -1,6 +1,6 @@
 # STATUS.md — session handoff (update last, every session)
 
-**Updated:** 2026-12-02 · **Current task:** prereg v3 (D-046): V3-H10 macro, V3-H11 quant + veto, V3-H12 confluence gate (Sonnet). Parked: options layer (budget), LLM theses (forward-only), GDELT (BigQuery). Nothing has passed validation (D-037).
+**Updated:** 2026-12-02 · **Current task:** none: prereg v3 done (D-047). Best: V3-H12 soft 1.20 median split Sharpe, 42/45, DSR 0.67 (N=1,244), unvalidated. Awaiting owner: paper-track H12 soft, Model Explorer, options budget.
 
 ## Done
 - D-040 corrected Layer C book: all 12 v1 configs worse (h24 MLP 0.16 → -0.13); PBO 0.65. V2-H2 weekly Layer C: best MLP 0.29, 25/45, FAIL. D-041 short rule lifts the corrected h24 MLP book to 0.73 (risk rule, no edge claim).

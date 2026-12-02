@@ -119,3 +119,24 @@ Not approved, so not built:
 - the D-046-numbered ultracode sandbox prompt (never sent; any future sandbox gets the next free number);
 - LLM theses (forward-only, parked).
 GDELT was dropped from the backtest because free history needs BigQuery billing.
+
+## D-047: Review of prereg v3 (2026-12-02)
+- Results:
+  - V3-H10 macro standalone fails (PBO 0.675).
+  - V3-H11 raw passes rules 1-5: 1.07, 43/45, costs x2 0.98, DSR 0.57.
+  - V3-H12 soft passes rules 1-5: 1.20, 42/45, costs x2 1.09, DSR 0.67.
+  - V3-H12 strict barely passes (costs x2 0.003).
+  - N = 1,244. Nothing clears DSR 0.95 (D-037).
+- What drives it:
+  - Most of the gain is the trend core plus the D-040/D-041 book rules. H9 trend re-run with those rules scores 0.99.
+  - The positioning veto changed 0-16 of 519 weekly targets per asset.
+  - The soft gate adds about 0.12 of median split Sharpe over H11 raw. The strict gate (macro must agree) cuts it to 0.29.
+  - Macro context helps only as a veto on contradicting calls, never as a requirement.
+- Return per drawdown:
+  - H12 soft: 4.2% a year at a 4.3% max drawdown, about 1.0.
+  - Equal-weight basket: 40.8% at 46.1%, about 0.88.
+  - Basket beta is 0.56 and beta-adjusted alpha is +1.8% a year.
+- Process notes:
+  - The subagent's --dry runs saw H10 and H12 results before the final runs. No spec change followed, so this is disclosed and not a re-run.
+  - D-040's per-side cap was applied to the V3 books as the spec requires.
+- Candidate for the forward paper track (breakage-only, D-012): H12 soft. Needs owner OK.
