@@ -62,7 +62,7 @@ def main():
     added = WH.append_trial(TID, "Macro context layer: rules (GPR/EPU/VIX/DFII10/DXY/FOMC) and logit with event flags, c x 10%-vol weekly book standalone",
                             "9-asset v2 basket daily (BTC, ETH, CRWV, AMD, AVGO, CEG, GLD, SLV, IREN)", 2, best,
                             f"{npass}/2 configs pass rules 1-5 (PBO {P['pbo']:.2f}); research only (D-037)", "reports/v3_h10.md", log=LOG)
-    N = trial_count(LOG)
+    N = WH.n_through(TID, LOG)
     print(f"trial row added={added}; trial_count -> {N}", flush=True)
     btc, gld = H.btc_gld()
     b60 = btc * 0.6 + gld * 0.4

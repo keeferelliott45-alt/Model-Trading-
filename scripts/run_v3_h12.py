@@ -105,7 +105,7 @@ def main():
     added = WH.append_trial(TID, "Confluence gate: H11 quant book held only when it agrees with the H10 macro context (strict, soft), 2 x sigma_20d x sqrt(5) stop; "
                             "quant and macro config chosen inside each split on train rows", "9-asset v2 basket daily (BTC, ETH, CRWV, AMD, AVGO, CEG, GLD, SLV, IREN)", 2, best,
                             f"{npass}/2 configs pass rules 1-5 (PBO {P['pbo']:.2f}); research only (D-037)", "reports/v3_h12.md", log=LOG)
-    N = trial_count(LOG)
+    N = WH.n_through(TID, LOG)
     print(f"trial row added={added}; trial_count -> {N}", flush=True)
     btc, gld = H.btc_gld()
     b60 = btc * 0.6 + gld * 0.4

@@ -239,3 +239,17 @@ def gaps_table() -> list[str]:
     out = ["| source | requested range | obtained range | note |", "|---|---|---|---|"]
     out += [f"| {k} | {v['requested']} | {v['obtained']} | {v['note']} |" for k, v in g.items()]
     return out
+
+
+def n_through(trial_id: str, log=None) -> int:
+    """DSR trial count N as of the row `trial_id` (1,199 + every logged configuration up to and including that row), so a re-run reproduces the original N."""
+    import tempfile
+    from pathlib import Path
+    from validation.dsr import trial_count
+    log = Path(log or Path(__file__).resolve().parents[1] / "prereg" / "TRIAL_LOG.md")
+    lines = log.read_text().splitlines(keepends=True)
+    k = next(i for i, l in enumerate(lines) if l.startswith(f"| {trial_id} |"))
+    keep = [l for i, l in enumerate(lines) if i <= k or not l.startswith("|")]
+    with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as f:
+        f.write("".join(keep))
+    return trial_count(f.name)

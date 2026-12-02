@@ -60,7 +60,7 @@ def main():
     added = WH.append_trial(TID, "Quant layer: Layer B trend (weekly, 25% hysteresis, 10% vol) + positioning veto (COT, FINRA days-to-cover, funding z), raw vs residual-return trend",
                             "9-asset v2 basket daily (BTC, ETH, CRWV, AMD, AVGO, CEG, GLD, SLV, IREN)", 2, best,
                             f"{npass}/2 configs pass rules 1-5 (PBO {P['pbo']:.2f}); research only (D-037)", "reports/v3_h11.md", log=LOG)
-    N = trial_count(LOG)
+    N = WH.n_through(TID, LOG)
     print(f"trial row added={added}; trial_count -> {N}", flush=True)
     btc, gld = H.btc_gld()
     b60 = btc * 0.6 + gld * 0.4
@@ -87,6 +87,7 @@ def main():
           f"embargo 30 days; neither config has fitted parameters, so each split sees the same book and split Sharpes differ only by test rows. DSR trial count N = {N} (after appending {TID}, 2 configs). "
           f"Date {dt.date.today().isoformat()}.", "",
           f"PBO over the 2 configs (CSCV, 16 blocks, {len(mat)} rows): **{P['pbo']:.3f}** ({P['n_combinations']} combos).", "", "## Results", ""]
+    md += WH.table_lines({**rows, **{f"benchmark: {k}": v for k, v in bench.items()}}, P["pbo"])
     md += ["", "Benchmarks: same execution and cost model; DSR/PBO not applicable. SPA benchmarks are gross BTC buy-and-hold and 0.6 BTC + 0.4 GLD.", "",
            "| config | Sharpe (full OOS) | SPA p vs BTC | SPA p vs 60/40 | bootstrap Sharpe p5 | max DD median | max DD p95 | P(losing year) |", "|---|---|---|---|---|---|---|---|"]
     for k in CONFIGS:
