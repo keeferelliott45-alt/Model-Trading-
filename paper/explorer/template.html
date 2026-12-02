@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Explorer</title>
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--text:#1b1f24;--muted:#5a6270;--line:#d7dce3;--long:#1a7f4b;--short:#c0392b;--flat:#5f6672;--accent:#2b5fd9;--warn-bg:#fff3cd;--warn-text:#5c4300;--grid:#e6e9ee;--long-bg:#e3f4ea;--short-bg:#fbe7e4;--flat-bg:#eceef1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e1217;--card:#161c24;--text:#e6e9ee;--muted:#a3acb8;--line:#2b3440;--long:#4cc38a;--short:#ff7b6e;--flat:#a3acb8;--accent:#7fa4ff;--warn-bg:#3a3000;--warn-text:#ffe69c;--grid:#232b36;--long-bg:#12301f;--short-bg:#3a1b17;--flat-bg:#232b36}}
+:root[data-theme="dark"]{--bg:#0e1217;--card:#161c24;--text:#e6e9ee;--muted:#a3acb8;--line:#2b3440;--long:#4cc38a;--short:#ff7b6e;--flat:#a3acb8;--accent:#7fa4ff;--warn-bg:#3a3000;--warn-text:#ffe69c;--grid:#232b36;--long-bg:#12301f;--short-bg:#3a1b17;--flat-bg:#232b36}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 48px}
+.banner{background:var(--warn-bg);color:var(--warn-text);padding:12px 16px;font-weight:600;text-align:center;border-bottom:1px solid var(--line)}
+h1{font-size:1.6rem;margin:20px 0 4px}
+h2{font-size:1.2rem;margin:32px 0 8px}
+.sub{color:var(--muted);margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:600;border:1px solid currentColor}
+.long{color:var(--long)}.short{color:var(--short)}.flat{color:var(--flat)}
+.pill.long{background:var(--long-bg)}.pill.short{background:var(--short-bg)}.pill.flat{background:var(--flat-bg)}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.votes span{display:inline-block;margin-right:6px;font-size:.85rem}
+.small{font-size:.82rem;color:var(--muted)}
+.why{margin:8px 0 0;font-size:.9rem}
+.tip{border-bottom:1px dotted var(--muted);cursor:help}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+select,button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit;min-height:36px}
+button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--muted);font-size:11px}
+.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.85rem;background:var(--card)}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{cursor:pointer;color:var(--muted);position:sticky;top:0;background:var(--card)}
+td.num,th.num{text-align:right}
+.heat td{text-align:center;min-width:46px;font-size:.78rem}
+.legend span{margin-right:12px;font-size:.82rem}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+#detail{min-height:2.6em;margin-top:6px;font-size:.88rem}
+footer{margin-top:40px;color:var(--muted);font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="banner">No part of this model has passed the pre-registered validation. Research only, not a signal. Fake money only.</div>
+<div class="wrap">
+<h1>Model Explorer</h1>
+<p class="sub" id="asof"></p>
+
+<h2>1. Today's state</h2>
+<p class="sub">What the model holds right now and why. One card per asset. Hover dotted words for a definition.</p>
+<div class="grid" id="cards"></div>
+
+<h2>2. Reaction timeline</h2>
+<div class="ctl"><select id="tlAsset" aria-label="Asset"></select>
+<span id="tlRange"><button data-r="1">1 year</button> <button data-r="3">3 years</button> <button data-r="0">All</button></span></div>
+<div class="card"><div id="tl"></div><div class="legend" id="tlLegend"></div><div id="detail" class="small">Tap a marker for its reason.</div></div>
+
+<h2>3. Trade log</h2>
+<p class="sub" id="logNote"></p>
+<div class="ctl"><select id="fAsset" aria-label="Filter by asset"></select><select id="fSrc" aria-label="Filter by source"><option value="">Backtest and forward</option><option value="backtest">Backtest only</option><option value="forward">Forward only</option></select></div>
+<div class="scroll"><table id="log"></table></div>
+<p class="small" id="logCount"></p>
+
+<h2>4. Equity and drawdown</h2>
+<p class="sub">Growth of 1 after costs (D-012, D-014, D-038), out-of-sample splits averaged. The model book is held at a 10% volatility target, so it is much quieter than the basket: compare drawdowns, not just growth.</p>
+<div class="card"><div class="legend" id="eqLegend"></div><div id="eq"></div><div id="ddc"></div></div>
+<h2 style="font-size:1.05rem">Monthly returns of the model book (%)</h2>
+<div class="scroll"><table class="heat" id="heat"></table></div>
+
+<h2>5. Event reactions</h2>
+<p class="sub">Weights are in % of capital (positive = long, negative = short). Before = the day before the window, during = average over the window, after = last day. P&amp;L compounds the daily results.</p>
+<div class="grid" id="events"></div>
+
+<h2>6. Benchmarks</h2>
+<p class="sub">Rows copied from the registered reports (v3 H10 to H12 and v2 H9). Same costs and execution. None of them clears the DSR 0.95 gate.</p>
+<div class="scroll"><table id="bench"></table></div>
+
+<footer>
+<p><b>How to read this.</b> <span class="tip" title="Out-of-sample: tested on days the fitting never saw, using purged cross-validation (CPCV).">Out-of-sample</span> results are from the registered backtest (reports/v3_h12.md). The forward rows are the live fake-money track that started 2026-12-02; it detects breakage only and never proves an edge. DSR (deflated Sharpe ratio) 0.67 for the model book is below the 0.95 gate, so nothing here is a validated signal.</p>
+<p>Position changes happen at the close after the decision (1-bar delay). Decisions use only bars that were fully closed.</p>
+</footer>
+</div>
+<script>
+const D = __DATA__;
+const $ = s => document.querySelector(s);
+const fmt = (x, d=2) => (x===null||x===undefined||!isFinite(x)) ? "n/a" : Number(x).toFixed(d);
+const cls = w => Math.abs(w) < 1e-9 ? "flat" : (w > 0 ? "long" : "short");
+const lab = w => Math.abs(w) < 1e-9 ? "Flat" : (w > 0 ? "Long" : "Short");
+const TIP = {
+  vol:"60-day volatility: how much the price has been swinging, annualised.", veto:"Crowding veto: the model refuses to add to a trade when positioning data says it is already crowded.",
+  macro:"Macro context: -1 against, 0 neutral, +1 supportive, from a small model of VIX, policy uncertainty, geopolitical risk, real yields, the dollar and event days.",
+  gate:"Gate: the trend call is held unless the macro context is against it (soft rule). A stop closes a call after a loss bigger than 2 x 20-day volatility x sqrt(5)."};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const FN = {vix_z:"VIX z-score",epu_z:"policy-uncertainty z-score",gpr_z:"geopolitical-risk z-score",dfii_chg20:"20-day change in real yield",dxy_chg60:"60-day change in the dollar",ev_fomc:"Fed decision day",ev_cpi:"CPI release day",ev_nfp:"payrolls release day"};
+
+// ---- 0. header
+$("#asof").textContent = D.state && D.state.decision_bar
+  ? `Latest decision: close of ${D.state.decision_bar}, filled at the close of ${D.state.fill_date}. Fake-money paper track started 2026-12-02 (code ${D.state.code_sha}). Backtest ends ${D.ev_last}.`
+  : `Backtest ends ${D.ev_last}. No forward decision recorded yet.`;
+
+// ---- 1. cards
+(function(){
+  const box = $("#cards"); const A = (D.state && D.state.assets) || {};
+  for (const a of D.names) {
+    const s = A[a]; if (!s) continue;
+    const c = cls(s.weight);
+    const votes = Object.entries(s.votes).map(([k,v]) => `<span class="${v>0?'long':(v<0?'short':'flat')}">${k} ${v>0?'&#10003; up':(v<0?'&#10007; down':'n/a')}</span>`).join("");
+    const mc = s.macro_c>0?"+1":(s.macro_c<0?"-1":"0");
+    let drv = "";
+    if (s.driver && s.driver.value !== null) drv = ` Biggest push: ${FN[s.driver.feature]||s.driver.feature} (${fmt(s.driver.value)}).`;
+    box.insertAdjacentHTML("beforeend", `<div class="card"><div class="row"><b>${a}</b><span class="pill ${c}">${lab(s.weight)} ${fmt(s.weight*100,2)}%</span></div>
+      <div class="votes small">Trend votes (1m/3m/6m/12m): ${votes}</div>
+      <div class="small"><span class="tip" title="${TIP.vol}">60d vol</span> ${s.vol_60d==null?"n/a":fmt(s.vol_60d*100,0)+"%"} &middot; <span class="tip" title="${TIP.veto}">crowding veto</span>: ${esc(s.veto)}</div>
+      <div class="small"><span class="tip" title="${TIP.macro}">Macro context</span> ${mc} (${esc(s.macro_reason)}${s.logit_p==null?"":", p up "+fmt(s.logit_p,2)}).${esc(drv)}</div>
+      <div class="small"><span class="tip" title="${TIP.gate}">Gate</span>: <b>${esc(s.gate)}</b></div>
+      <p class="why">${esc(s.reason)}</p></div>`);
+  }
+})();
+
+// ---- 2. timeline
+function lineSvg(W,H,series,opts){ // series: [{x:[ms], y:[], color, width}]
+  const m = {l:44,r:10,t:8,b:20}; let xs=[],ys=[];
+  series.forEach(s=>{xs=xs.concat(s.x);ys=ys.concat(s.y.filter(v=>isFinite(v)));});
+  const x0=opts.x0??Math.min(...xs), x1=opts.x1??Math.max(...xs); let y0=opts.y0??Math.min(...ys), y1=opts.y1??Math.max(...ys); if(y0===y1){y0-=1;y1+=1;}
+  const X=v=>m.l+(v-x0)/(x1-x0||1)*(W-m.l-m.r), Y=v=>H-m.b-(v-y0)/(y1-y0||1)*(H-m.t-m.b);
+  let g=""; for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4; g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l-4}" y="${Y(v)+4}" text-anchor="end">${(opts.yfmt||(q=>q.toFixed(1)))(v)}</text>`;}
+  const y=new Date(x0).getUTCFullYear(), y2=new Date(x1).getUTCFullYear(); const step=Math.max(1,Math.ceil((y2-y+1)/6));
+  for(let yy=y;yy<=y2;yy+=step){const t=Date.UTC(yy,0,1); if(t>=x0&&t<=x1) g+=`<text x="${X(t)}" y="${H-5}" text-anchor="middle">${yy}</text>`;}
+  let body=""; series.forEach(s=>{ if(s.step){let d="";s.x.forEach((v,i)=>{d+=(i?`H${X(v)}V${Y(s.y[i])}`:`M${X(v)},${Y(s.y[i])}`);}); body+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width||1.5}"/>`;}
+    else {let d="";s.x.forEach((v,i)=>{if(isFinite(s.y[i]))d+=(d?"L":"M")+X(v).toFixed(1)+","+Y(s.y[i]).toFixed(1);}); body+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width||1.5}"/>`;}});
+  return {svg:`<svg viewBox="0 0 ${W} ${H}" role="img">${g}${body}__EXTRA__</svg>`, X, Y, x0, x1};
+}
+const T = d => Date.parse(d+"T00:00:00Z");
+let tlYears = 3;
+function drawTimeline(){
+  const a = $("#tlAsset").value; const P = D.prices[a], Wt = D.weights[a];
+  const last = T(D.state && D.state.fill_date ? D.state.fill_date : P.d[P.d.length-1]);
+  const x1 = Math.max(T(P.d[P.d.length-1]), last), x0 = tlYears ? x1 - tlYears*365.25*864e5 : T(P.d[0]);
+  const px=[],py=[]; P.d.forEach((d,i)=>{const t=T(d); if(t>=x0&&t<=T(D.as_of)){px.push(t);py.push(P.p[i]);}});
+  // weights: backtest OOS-mean, then forward decisions (fill date)
+  let wx=[],wy=[]; Wt.d.forEach((d,i)=>{const t=T(d); if(t>=x0){wx.push(t);wy.push(Wt.w[i]);}});
+  D.forward.filter(f=>f.asset===a).forEach(f=>{wx.push(T(f.fill));wy.push(f.w);});
+  const top = lineSvg(900,260,[{x:px,y:py,color:"var(--accent)"}],{x0,x1,yfmt:v=>v>=100?v.toFixed(0):v.toFixed(2)});
+  const bot = lineSvg(900,120,[{x:wx,y:wy,color:"var(--flat)",step:true}],{x0,x1,yfmt:v=>v.toFixed(1)+"%"});
+  // markers on the price line
+  const idx = d => { let lo=0,hi=P.d.length-1; const t=T(d); while(lo<hi){const mid=(lo+hi)>>1; if(T(P.d[mid])<t)lo=mid+1;else hi=mid;} return lo; };
+  let mk = ""; const info = [];
+  D.calls.filter(c=>c.asset===a && (c.n>=5||c.src==="forward")).forEach(c=>{
+    const add=(date,kind,text)=>{ if(!date) return; const t=T(date); if(t<x0||t>T(D.as_of)) return; const i=idx(date); const x=top.X(t), y=top.Y(P.p[Math.min(i,P.p.length-1)]);
+      const color = kind==="entry"? (c.side==="long"?"var(--long)":"var(--short)") : kind==="stop"?"var(--short)":kind==="blocked"?"#e0a100":"var(--flat)";
+      const shape = kind==="entry"? `<path d="M${x},${y-7}l5,9h-10z" fill="${color}"/>` : kind==="stop"? `<path d="M${x-5},${y-5}l10,10m0-10l-10,10" stroke="${color}" stroke-width="2"/>` : kind==="blocked"? `<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="${color}"/>` : `<circle cx="${x}" cy="${y}" r="4" fill="none" stroke="${color}" stroke-width="2"/>`;
+      info.push(text); mk += `<g data-i="${info.length-1}" style="cursor:pointer"><title>${esc(text)}</title><rect x="${x-9}" y="${y-9}" width="18" height="18" fill="transparent"/>${shape}</g>`; };
+    add(c.entry,"entry",`${c.entry}: ${c.side} entry (${c.src}). ${c.why}`);
+    if (c.exit) add(c.exit, c.exit_reason==="stop"?"stop":(c.exit_detail==="macro gate closed"?"blocked":"exit"),
+      c.exit_reason==="stop" ? `${c.exit}: stopped out (loss beyond 2 x vol x sqrt 5), P&L ${fmt(c.pnl,1)} bp` : c.exit_detail==="macro gate closed" ? `${c.exit}: blocked by macro, call closed, P&L ${fmt(c.pnl,1)} bp` : `${c.exit}: exit (${c.exit_detail}), P&L ${fmt(c.pnl,1)} bp`);
+  });
+  $("#tl").innerHTML = top.svg.replace("__EXTRA__", mk) + `<div class="small">Position (% of capital), out-of-sample average of the splits, then forward decisions</div>` + bot.svg.replace("__EXTRA__","");
+  $("#tl").querySelectorAll("g[data-i]").forEach(g=>g.addEventListener("click",()=>{$("#detail").textContent=info[+g.dataset.i];}));
+  $("#tlLegend").innerHTML = `<span><i class="dot" style="background:var(--long)"></i>long entry</span><span><i class="dot" style="background:var(--short)"></i>short entry / stop</span><span><i class="dot" style="background:#e0a100"></i>blocked by macro</span><span><i class="dot" style="background:var(--flat)"></i>other exit</span> <span class="small">Marks show calls seen in at least 5 of the 9 splits that test each day.</span>`;
+  document.querySelectorAll("#tlRange button").forEach(b=>b.classList.toggle("on", +b.dataset.r===tlYears));
+}
+(function(){ const s=$("#tlAsset"); D.names.forEach(n=>s.insertAdjacentHTML("beforeend",`<option>${n}</option>`)); s.onchange=drawTimeline;
+  document.querySelectorAll("#tlRange button").forEach(b=>b.onclick=()=>{tlYears=+b.dataset.r;drawTimeline();}); drawTimeline(); })();
+
+// ---- 3. trade log
+let sortKey="entry", sortDir=-1;
+function drawLog(){
+  const fa=$("#fAsset").value, fs=$("#fSrc").value;
+  let rows = D.calls.filter(c=>(!fa||c.asset===fa)&&(!fs||c.src===fs));
+  rows.sort((a,b)=>{const x=a[sortKey],y=b[sortKey]; return (x>y?1:x<y?-1:0)*sortDir;});
+  const cols=[["entry","Entry date"],["asset","Asset"],["side","Side"],["exit","Exit date"],["exit_reason","How it ended"],["pnl","P&L (bp of capital)"],["n","Splits"],["src","Source"],["why","Why"]];
+  const show = rows.slice(0,400);
+  $("#log").innerHTML = `<thead><tr>${cols.map(c=>`<th data-k="${c[0]}" class="${c[0]==='pnl'||c[0]==='n'?'num':''}">${c[1]}${sortKey===c[0]?(sortDir>0?" &#9650;":" &#9660;"):""}</th>`).join("")}</tr></thead><tbody>${
+    show.map(c=>`<tr><td>${c.entry}</td><td>${c.asset}</td><td class="${c.side==='long'?'long':'short'}">${c.side}</td><td>${c.exit||"open"}</td><td>${esc(c.exit_reason==="time"?"still open":(c.exit_reason==="stop"?"stopped":c.exit_detail))}</td><td class="num">${fmt(c.pnl,1)}</td><td class="num">${c.src==="forward"?"-":c.n}</td><td>${c.src==="forward"?"<b>forward</b>":"backtest"}</td><td>${esc(c.why)}</td></tr>`).join("")}</tbody>`;
+  $("#log").querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k; sortDir = sortKey===k ? -sortDir : 1; sortKey=k; drawLog();});
+  $("#logCount").textContent = `${rows.length} calls${rows.length>show.length?`, showing the first ${show.length} of the current sort`:""}. P&L is after costs, in basis points (0.01%) of capital.`;
+}
+(function(){ $("#logNote").textContent = D.note_bt + " Forward rows are the live paper track (blank until a call has closed and settled).";
+  const s=$("#fAsset"); s.insertAdjacentHTML("beforeend",`<option value="">All assets</option>`); D.names.forEach(n=>s.insertAdjacentHTML("beforeend",`<option>${n}</option>`));
+  s.onchange=drawLog; $("#fSrc").onchange=drawLog; drawLog(); })();
+
+// ---- 4. equity and drawdown
+(function(){
+  const x=D.curve.d.map(T); const col={h12:"var(--accent)",h11:"var(--flat)",ew:"var(--short)"}; const nm={h12:"Model book (V3-H12 soft)",h11:"H11 raw (trend + crowding veto, no macro gate)",ew:"Equal-weight basket"};
+  $("#eqLegend").innerHTML = Object.keys(nm).map(k=>`<span><i class="dot" style="background:${col[k]}"></i>${nm[k]}</span>`).join("");
+  $("#eq").innerHTML = lineSvg(900,260,Object.keys(nm).map(k=>({x,y:D.curve[k],color:col[k]})),{yfmt:v=>v.toFixed(2)}).svg.replace("__EXTRA__","");
+  $("#ddc").innerHTML = `<div class="small">Drawdown from the previous peak (%)</div>` + lineSvg(900,150,Object.keys(nm).map(k=>({x,y:D.dd[k],color:col[k]})),{yfmt:v=>v.toFixed(0)+"%"}).svg.replace("__EXTRA__","");
+  const yrs=[...new Set(Object.keys(D.heat).map(k=>k.slice(0,4)))]; const mx=Math.max(...Object.values(D.heat).map(Math.abs),1);
+  let h=`<thead><tr><th>Year</th>${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].map(m=>`<th>${m}</th>`).join("")}</tr></thead><tbody>`;
+  yrs.forEach(y=>{h+=`<tr><td><b>${y}</b></td>`; for(let m=1;m<=12;m++){const v=D.heat[`${y}-${String(m).padStart(2,"0")}`]; if(v===undefined){h+="<td></td>";continue;} const a=Math.min(1,Math.abs(v)/mx); h+=`<td style="background:color-mix(in srgb, ${v>=0?"var(--long)":"var(--short)"} ${Math.round(a*70)}%, var(--card))">${v.toFixed(1)}</td>`;} h+="</tr>";});
+  $("#heat").innerHTML=h+"</tbody>";
+})();
+
+// ---- 5. events
+(function(){
+  const box=$("#events");
+  D.events.forEach(e=>{
+    const rows=D.names.map(a=>`<tr><td>${a}</td>${["before","during","after"].map(k=>{const v=e[k][a]; return `<td class="num ${v==null?'flat':cls(v)}">${v==null?"n/a":fmt(v,2)}</td>`;}).join("")}</tr>`).join("");
+    box.insertAdjacentHTML("beforeend",`<div class="card"><b>${esc(e.label)}</b><div class="small">${e.from} to ${e.to}</div>
+      <div class="scroll"><table><thead><tr><th>Asset</th><th class="num">Before</th><th class="num">During</th><th class="num">After</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="why">Model book P&amp;L <b class="${e.pnl.h12>=0?'long':'short'}">${fmt(e.pnl.h12,2)}%</b> &middot; H11 raw ${fmt(e.pnl.h11,2)}% &middot; equal-weight basket <b class="${e.pnl.ew>=0?'long':'short'}">${fmt(e.pnl.ew,2)}%</b></p></div>`);
+  });
+})();
+
+// ---- 6. benchmarks
+(function(){
+  const h="<thead><tr><th>Book</th><th>Report</th><th class='num'>Median split Sharpe</th><th class='num'>Splits positive /45</th><th class='num'>Costs x2</th><th class='num'>Max drawdown %</th><th class='num'>DSR</th></tr></thead><tbody>";
+  $("#bench").innerHTML = h + D.bench.map(r=>`<tr><td>${esc(r.book)}</td><td>${r.report}</td><td class="num">${r.sharpe}</td><td class="num">${r.pos}</td><td class="num">${r.x2}</td><td class="num">${r.dd}</td><td class="num">${r.dsr}</td></tr>`).join("")+"</tbody>";
+})();
+</script>
+</body>
+</html>
