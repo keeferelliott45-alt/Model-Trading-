@@ -147,3 +147,6 @@ The owner said "continue with what you think is best". The orchestrator chose th
 2. T5.7a Model Explorer, built on V3-H12 soft.
 3. A forward-only options snapshot collector: Yahoo option chains for the basket equities and ETFs, plus Deribit for BTC and ETH. This gives a future options layer point-in-time data. It does not register an options hypothesis and spends nothing.
 No new hypothesis runs without the owner naming it (D-042).
+
+## D-049: Layer F events/catalyst overlay — PROPOSED, awaiting owner sign-off (2026-12-02)
+Owner asked for a Layer F research-then-spec workstream, additive to A-E. Research by 4 Sonnet agents (reports/research/layerF_A-D.md), synthesis and draft spec by Opus (layerF_synthesis.md, prereg/PREREG_v4_DRAFT.md). Verdict: as alpha it is mostly narrative; as a shrink-on-conflict risk overlay it is testable. DSR 0.95 is unreachable (needs about 1,500-2,500 independent calls). Draft: F-H13 overlay (shrink, sym) + F-H14 standalone, 3 configs, N 1,244 → 1,247. Nothing is built until the owner signs. The "D-046 ultracode sandbox" never ran; D-046 is the v3 sign-off.
