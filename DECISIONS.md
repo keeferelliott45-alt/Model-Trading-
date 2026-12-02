@@ -151,3 +151,12 @@ No new hypothesis runs without the owner naming it (D-042).
 ## D-049: Layer F events/catalyst overlay — ON HOLD, not approved (2026-12-02)
 Owner: no plan change and no spec sign-off until Layer F is shown to add anything beyond V3-H10/H12 once the overlap is accounted for. PREREG_v4_DRAFT.md is a draft only.
 Owner asked for a Layer F research-then-spec workstream, additive to A-E. Research by 4 Sonnet agents (reports/research/layerF_A-D.md), synthesis and draft spec by Opus (layerF_synthesis.md, prereg/PREREG_v4_DRAFT.md). Verdict: as alpha it is mostly narrative; as a shrink-on-conflict risk overlay it is testable. DSR 0.95 is unreachable (needs about 1,500-2,500 independent calls). Draft: F-H13 overlay (shrink, sym) + F-H14 standalone, 3 configs, N 1,244 → 1,247. Nothing is built until the owner signs. The "D-046 ultracode sandbox" never ran; D-046 is the v3 sign-off.
+
+## D-046 correction: self-authorized configs (owner, 2026-12-02)
+The owner's "OK macro + quant + gate" was a reply option the orchestrator wrote for the owner. The owner never saw PREREG_v3.md before it was marked signed. The owner approved the three components by name only. The orchestrator designed everything else without owner approval: the 6 configs (rules/logit, raw/resid, strict/soft), every threshold (z > 1 and z > 2, ±0.25, p 0.55/0.45), the stop rule 2·σ20·√5 and the veto inputs. Record: V3-H10/H11/H12 are self-designed and not owner-approved. Their 6 trials stay in N (1,244, never reduced).
+
+## D-050: Parameter-level approval rule (owner, 2026-12-02)
+Approving a concept or family does NOT approve the parameters under it. Every concrete threshold, config count, stop-rule formula or similar numeric choice must be shown to the owner and named back by the owner before it runs and before it counts as a trial. This holds even inside an already-approved framework. It extends D-042 one level deeper.
+
+## D-051: Layer F overlap diagnostic (2026-12-02)
+The owner approved a diagnostic of the draft event flags against the H10 context score, on cached data. It computes no returns, adds no trial and leaves N at 1,244. Script: scripts/diag_layerF_overlap.py; result: reports/diag_layerF_overlap.md. D-049 stays on hold.
