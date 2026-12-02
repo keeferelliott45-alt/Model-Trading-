@@ -1,0 +1,10 @@
+date,asset,weight,fill_price,gross,costs,net,reason,kind,decision_date,mark_price,gate,macro_c,macro_reason,run_date,code_sha
+2026-12-02,BTC,-0.009013244507,,,,,"Held short since 2026-11-09: trend down on 4 of 4 lookbacks, macro neutral (0), soft gate lets it through.",decision,2026-12-01,,held,0,logit_neutral,2026-12-02,a76616ac8450
+2026-12-02,ETH,-0.009013244507,,,,,"Held short since 2026-11-09: trend down on 4 of 4 lookbacks, macro neutral (0), soft gate lets it through.",decision,2026-12-01,,held,0,logit_neutral,2026-12-02,a76616ac8450
+2026-12-02,CRWV,-0.009013244507,,,,,"Held short since 2026-11-09: trend down on 4 of 4 lookbacks, macro neutral (0), soft gate lets it through.",decision,2026-12-01,,held,0,logit_neutral,2026-12-02,a76616ac8450
+2026-12-02,AMD,-0.005617101892,,,,,"Held short since 2026-11-27: trend down on 3 of 4 lookbacks, macro neutral (0), soft gate lets it through.",decision,2026-12-01,,held,0,logit_neutral,2026-12-02,a76616ac8450
+2026-12-02,AVGO,-0.009013244507,,,,,"Held short since 2026-11-09: trend down on 4 of 4 lookbacks, macro neutral (0), soft gate lets it through.",decision,2026-12-01,,held,0,logit_neutral,2026-12-02,a76616ac8450
+2026-12-02,CEG,-0.009013244507,,,,,"Held short since 2026-11-27: trend down on 4 of 4 lookbacks, macro neutral (0), soft gate lets it through.",decision,2026-12-01,,held,0,logit_neutral,2026-12-02,a76616ac8450
+2026-12-02,GLD,0,,,,,Blocked by macro: trend says short but macro context is against it (supportive (+1)).,decision,2026-12-01,,blocked by macro,1,logit_up,2026-12-02,a76616ac8450
+2026-12-02,SLV,0,,,,,Blocked by macro: trend says short but macro context is against it (supportive (+1)).,decision,2026-12-01,,blocked by macro,1,logit_up,2026-12-02,a76616ac8450
+2026-12-02,IREN,-0.00891865434,,,,,"Held short since 2026-11-09: trend down on 4 of 4 lookbacks, macro neutral (0), soft gate lets it through.",decision,2026-12-01,,held,0,logit_neutral,2026-12-02,a76616ac8450

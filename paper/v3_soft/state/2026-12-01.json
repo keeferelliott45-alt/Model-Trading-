@@ -1,0 +1,305 @@
+{
+ "decision_bar": "2026-12-01",
+ "fill_date": "2026-12-02",
+ "run_date": "2026-12-02",
+ "code_sha": "a76616ac8450",
+ "assets": {
+  "BTC": {
+   "weight": -0.009013244506960593,
+   "quant_weight": -0.009013244506960593,
+   "quant_sign": -1,
+   "votes": {
+    "1m": -1,
+    "3m": -1,
+    "6m": -1,
+    "12m": -1
+   },
+   "veto": "off",
+   "macro_c": 0,
+   "macro_reason": "logit_neutral",
+   "logit_p": 0.4856128796664046,
+   "driver": {
+    "feature": "dxy_chg60",
+    "value": 0.05139913547506178,
+    "push": -0.2090122080463725,
+    "contrib": {
+     "vix_z": 0.04637103741678302,
+     "epu_z": 0.022843814000756926,
+     "gpr_z": -0.039522600961016736,
+     "dfii_chg20": -0.0007118946713491522,
+     "dxy_chg60": -0.2090122080463725,
+     "ev_fomc": -0.00305870713606232,
+     "ev_cpi": -0.010820141300148791,
+     "ev_nfp": -0.009692429239851384
+    }
+   },
+   "gate": "held",
+   "reason": "Held short since 2026-11-09: trend down on 4 of 4 lookbacks, macro neutral (0), soft gate lets it through.",
+   "vol_60d": 0.381244916972167
+  },
+  "ETH": {
+   "weight": -0.009013244506960593,
+   "quant_weight": -0.009013244506960593,
+   "quant_sign": -1,
+   "votes": {
+    "1m": -1,
+    "3m": -1,
+    "6m": -1,
+    "12m": -1
+   },
+   "veto": "off",
+   "macro_c": 0,
+   "macro_reason": "logit_neutral",
+   "logit_p": 0.4856128796664046,
+   "driver": {
+    "feature": "dxy_chg60",
+    "value": 0.05139913547506178,
+    "push": -0.2090122080463725,
+    "contrib": {
+     "vix_z": 0.04637103741678302,
+     "epu_z": 0.022843814000756926,
+     "gpr_z": -0.039522600961016736,
+     "dfii_chg20": -0.0007118946713491522,
+     "dxy_chg60": -0.2090122080463725,
+     "ev_fomc": -0.00305870713606232,
+     "ev_cpi": -0.010820141300148791,
+     "ev_nfp": -0.009692429239851384
+    }
+   },
+   "gate": "held",
+   "reason": "Held short since 2026-11-09: trend down on 4 of 4 lookbacks, macro neutral (0), soft gate lets it through.",
+   "vol_60d": 0.5007296709820398
+  },
+  "CRWV": {
+   "weight": -0.009013244506960593,
+   "quant_weight": -0.009013244506960593,
+   "quant_sign": -1,
+   "votes": {
+    "1m": -1,
+    "3m": -1,
+    "6m": -1,
+    "12m": -1
+   },
+   "veto": "off",
+   "macro_c": 0,
+   "macro_reason": "logit_neutral",
+   "logit_p": 0.4856128796664046,
+   "driver": {
+    "feature": "dxy_chg60",
+    "value": 0.05139913547506178,
+    "push": -0.2090122080463725,
+    "contrib": {
+     "vix_z": 0.04637103741678302,
+     "epu_z": 0.022843814000756926,
+     "gpr_z": -0.039522600961016736,
+     "dfii_chg20": -0.0007118946713491522,
+     "dxy_chg60": -0.2090122080463725,
+     "ev_fomc": -0.00305870713606232,
+     "ev_cpi": -0.010820141300148791,
+     "ev_nfp": -0.009692429239851384
+    }
+   },
+   "gate": "held",
+   "reason": "Held short since 2026-11-09: trend down on 4 of 4 lookbacks, macro neutral (0), soft gate lets it through.",
+   "vol_60d": 1.2996292888416368
+  },
+  "AMD": {
+   "weight": -0.005617101892421717,
+   "quant_weight": -0.005617101892421717,
+   "quant_sign": -1,
+   "votes": {
+    "1m": -1,
+    "3m": -1,
+    "6m": -1,
+    "12m": 1
+   },
+   "veto": "off",
+   "macro_c": 0,
+   "macro_reason": "logit_neutral",
+   "logit_p": 0.4856128796664046,
+   "driver": {
+    "feature": "dxy_chg60",
+    "value": 0.05139913547506178,
+    "push": -0.2090122080463725,
+    "contrib": {
+     "vix_z": 0.04637103741678302,
+     "epu_z": 0.022843814000756926,
+     "gpr_z": -0.039522600961016736,
+     "dfii_chg20": -0.0007118946713491522,
+     "dxy_chg60": -0.2090122080463725,
+     "ev_fomc": -0.00305870713606232,
+     "ev_cpi": -0.010820141300148791,
+     "ev_nfp": -0.009692429239851384
+    }
+   },
+   "gate": "held",
+   "reason": "Held short since 2026-11-27: trend down on 3 of 4 lookbacks, macro neutral (0), soft gate lets it through.",
+   "vol_60d": 0.9891015335779608
+  },
+  "AVGO": {
+   "weight": -0.009013244506960593,
+   "quant_weight": -0.009013244506960593,
+   "quant_sign": -1,
+   "votes": {
+    "1m": -1,
+    "3m": -1,
+    "6m": -1,
+    "12m": -1
+   },
+   "veto": "off",
+   "macro_c": 0,
+   "macro_reason": "logit_neutral",
+   "logit_p": 0.4856128796664046,
+   "driver": {
+    "feature": "dxy_chg60",
+    "value": 0.05139913547506178,
+    "push": -0.2090122080463725,
+    "contrib": {
+     "vix_z": 0.04637103741678302,
+     "epu_z": 0.022843814000756926,
+     "gpr_z": -0.039522600961016736,
+     "dfii_chg20": -0.0007118946713491522,
+     "dxy_chg60": -0.2090122080463725,
+     "ev_fomc": -0.00305870713606232,
+     "ev_cpi": -0.010820141300148791,
+     "ev_nfp": -0.009692429239851384
+    }
+   },
+   "gate": "held",
+   "reason": "Held short since 2026-11-09: trend down on 4 of 4 lookbacks, macro neutral (0), soft gate lets it through.",
+   "vol_60d": 0.6434049928610437
+  },
+  "CEG": {
+   "weight": -0.009013244506960593,
+   "quant_weight": -0.009013244506960593,
+   "quant_sign": -1,
+   "votes": {
+    "1m": -1,
+    "3m": -1,
+    "6m": -1,
+    "12m": -1
+   },
+   "veto": "off",
+   "macro_c": 0,
+   "macro_reason": "logit_neutral",
+   "logit_p": 0.4856128796664046,
+   "driver": {
+    "feature": "dxy_chg60",
+    "value": 0.05139913547506178,
+    "push": -0.2090122080463725,
+    "contrib": {
+     "vix_z": 0.04637103741678302,
+     "epu_z": 0.022843814000756926,
+     "gpr_z": -0.039522600961016736,
+     "dfii_chg20": -0.0007118946713491522,
+     "dxy_chg60": -0.2090122080463725,
+     "ev_fomc": -0.00305870713606232,
+     "ev_cpi": -0.010820141300148791,
+     "ev_nfp": -0.009692429239851384
+    }
+   },
+   "gate": "held",
+   "reason": "Held short since 2026-11-27: trend down on 4 of 4 lookbacks, macro neutral (0), soft gate lets it through.",
+   "vol_60d": 0.578541225390318
+  },
+  "GLD": {
+   "weight": 0.0,
+   "quant_weight": -0.009013244506960593,
+   "quant_sign": -1,
+   "votes": {
+    "1m": -1,
+    "3m": -1,
+    "6m": -1,
+    "12m": -1
+   },
+   "veto": "off",
+   "macro_c": 1,
+   "macro_reason": "logit_up",
+   "logit_p": 0.5681530583590344,
+   "driver": {
+    "feature": "epu_z",
+    "value": 1.7511579663930668,
+    "push": 0.13144526688491656,
+    "contrib": {
+     "vix_z": 0.008199393157666853,
+     "epu_z": 0.13144526688491656,
+     "gpr_z": 0.03507342399685782,
+     "dfii_chg20": -0.008985253023201394,
+     "dxy_chg60": -0.0724040693074588,
+     "ev_fomc": 0.004740677917259722,
+     "ev_cpi": -0.012726506069714733,
+     "ev_nfp": -0.004489454972745985
+    }
+   },
+   "gate": "blocked by macro",
+   "reason": "Blocked by macro: trend says short but macro context is against it (supportive (+1)).",
+   "vol_60d": 0.2738901016372385
+  },
+  "SLV": {
+   "weight": 0.0,
+   "quant_weight": -0.009013244506960593,
+   "quant_sign": -1,
+   "votes": {
+    "1m": -1,
+    "3m": -1,
+    "6m": -1,
+    "12m": -1
+   },
+   "veto": "off",
+   "macro_c": 1,
+   "macro_reason": "logit_up",
+   "logit_p": 0.5681530583590344,
+   "driver": {
+    "feature": "epu_z",
+    "value": 1.7511579663930668,
+    "push": 0.13144526688491656,
+    "contrib": {
+     "vix_z": 0.008199393157666853,
+     "epu_z": 0.13144526688491656,
+     "gpr_z": 0.03507342399685782,
+     "dfii_chg20": -0.008985253023201394,
+     "dxy_chg60": -0.0724040693074588,
+     "ev_fomc": 0.004740677917259722,
+     "ev_cpi": -0.012726506069714733,
+     "ev_nfp": -0.004489454972745985
+    }
+   },
+   "gate": "blocked by macro",
+   "reason": "Blocked by macro: trend says short but macro context is against it (supportive (+1)).",
+   "vol_60d": 0.4908946408495305
+  },
+  "IREN": {
+   "weight": -0.008918654339971022,
+   "quant_weight": -0.008918654339971022,
+   "quant_sign": -1,
+   "votes": {
+    "1m": -1,
+    "3m": -1,
+    "6m": -1,
+    "12m": -1
+   },
+   "veto": "off",
+   "macro_c": 0,
+   "macro_reason": "logit_neutral",
+   "logit_p": 0.4856128796664046,
+   "driver": {
+    "feature": "dxy_chg60",
+    "value": 0.05139913547506178,
+    "push": -0.2090122080463725,
+    "contrib": {
+     "vix_z": 0.04637103741678302,
+     "epu_z": 0.022843814000756926,
+     "gpr_z": -0.039522600961016736,
+     "dfii_chg20": -0.0007118946713491522,
+     "dxy_chg60": -0.2090122080463725,
+     "ev_fomc": -0.00305870713606232,
+     "ev_cpi": -0.010820141300148791,
+     "ev_nfp": -0.009692429239851384
+    }
+   },
+   "gate": "held",
+   "reason": "Held short since 2026-11-09: trend down on 4 of 4 lookbacks, macro neutral (0), soft gate lets it through.",
+   "vol_60d": 1.3754761037107228
+  }
+ }
+}
