@@ -85,11 +85,14 @@ def load_live(run_date: pd.Timestamp) -> Bundle:
             warnings.append(f"stale input: {name} download failed ({str(e)[:80]}), frozen snapshot used")
             return pd.read_csv(frozen / f"{name}.csv", index_col=0, parse_dates=True)
     M._snap = snap
+    _yf = L.yf_panel
+    L.yf_panel = lambda tickers, **kw: _yf(tickers, **{**kw, "max_age_h": 0})   # always a fresh download of the closed bars
     H = WH.Harness()
     idx = H.C.index
     inp = MD.macro_inputs_live(idx, M)
     Z = M.veto_inputs(idx)
     raw, _ = L.yf_panel(list(dict.fromkeys(L.YF.get(n, n) for n in H.names)))
+    L.yf_panel = _yf
     last = idx[-1]
     for n in H.names:
         col = L.YF.get(n, n)
