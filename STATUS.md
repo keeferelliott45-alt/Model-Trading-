@@ -1,6 +1,6 @@
 # STATUS.md — session handoff (update last, every session)
 
-**Updated:** 2026-12-02 · **Current task:** none: prereg v3 done (D-047). Best: V3-H12 soft 1.20 median split Sharpe, 42/45, DSR 0.67 (N=1,244), unvalidated. Awaiting owner: paper-track H12 soft, Model Explorer, options budget.
+**Updated:** 2026-12-02 · **Current task:** none. D-048 done: paper/v3_soft forward track started (run `python3 paper/v3_soft/run.py` daily, on demand), Model Explorer https://claude.ai/artifact/LSafSsWPgumG57GuXLQhR2 (rebuild: `python3 paper/explorer/build.py --out <path>`), options snapshot collector (`python3 connectors/collectors/options_snap.py`, daily; AMD missing 2026-12-02, Yahoo 429). Nothing has passed validation (D-037).
 
 ## Done
 - D-040 corrected Layer C book: all 12 v1 configs worse (h24 MLP 0.16 → -0.13); PBO 0.65. V2-H2 weekly Layer C: best MLP 0.29, 25/45, FAIL. D-041 short rule lifts the corrected h24 MLP book to 0.73 (risk rule, no edge claim).
